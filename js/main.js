@@ -1,5 +1,3 @@
-document.documentElement.classList.add('js');
-
 const menu = document.querySelector('.menu');
 const nav = document.getElementById('nav');
 menu.addEventListener('click', () => {
@@ -38,4 +36,33 @@ if (form) {
     const text = `Hola, soy ${data.get('nombre')}. Me interesa: ${data.get('tema')}. ${data.get('mensaje')}`.trim();
     window.open(`${form.action}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   });
+}
+
+// Titles rise in once, word by word, when they reach the screen. Without this script, or
+// with reduced motion, they are simply visible.
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const seen = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      seen.unobserve(target);
+      const text = target.textContent;
+      const words = text.trim().split(/\s+/);
+      target.replaceChildren(...words.flatMap((word, i) => {
+        const span = document.createElement('span');
+        span.textContent = word;
+        span.style.setProperty('--i', Math.min(i, 8));
+        return i ? [' ', span] : [span];
+      }));
+      target.classList.add('in');
+      setTimeout(() => {
+        target.textContent = text;
+        target.classList.remove('rise', 'in');
+      }, 1400);
+    }
+  }, { rootMargin: '99999px 0px -6% 0px' });
+  for (const title of document.querySelectorAll('h2, h3')) {
+    if (title.childElementCount) continue;
+    title.classList.add('rise');
+    seen.observe(title);
+  }
 }
