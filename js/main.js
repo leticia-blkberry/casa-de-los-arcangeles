@@ -45,9 +45,10 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
     for (const { isIntersecting, target } of entries) {
       if (!isIntersecting) continue;
       seen.unobserve(target);
-      const text = target.textContent;
+      const box = target.firstElementChild ?? target; // a title may be a link
+      const text = box.textContent;
       const words = text.trim().split(/\s+/);
-      target.replaceChildren(...words.flatMap((word, i) => {
+      box.replaceChildren(...words.flatMap((word, i) => {
         const span = document.createElement('span');
         span.textContent = word;
         span.style.setProperty('--i', Math.min(i, 8));
@@ -55,13 +56,13 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
       }));
       target.classList.add('in');
       setTimeout(() => {
-        target.textContent = text;
+        box.textContent = text;
         target.classList.remove('rise', 'in');
       }, 1400);
     }
   }, { rootMargin: '99999px 0px -6% 0px' });
   for (const title of document.querySelectorAll('h2, h3')) {
-    if (title.childElementCount) continue;
+    if (title.querySelector(':scope > :not(a), a > *')) continue;
     title.classList.add('rise');
     seen.observe(title);
   }

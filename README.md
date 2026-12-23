@@ -15,11 +15,12 @@ The site is **noindex, nofollow**. Every HTML page must include:
 ## Pages
 
 - `index.html`, `cursos.html`, `terapias.html`, `pagos.html`, `contacto.html`: plain HTML, no build step.
+- `manejo-de-energia.html`, `reiki.html`, `radiestesia.html`, `angelologia.html`, `tarologia.html`, `numerologia.html`: one page per specialty. Prices repeat those in `cursos.html` and `terapias.html`, so update both.
 - `css/styles.css`: design. Colors are the variables at the top.
 - `js/main.js`: mobile menu, copy buttons and the contact form, which opens WhatsApp.
 - `images/`, `fonts/`: photos and logo from the current site; Cinzel (titles, chosen to match the logo) and Figtree fonts.
 
-The header and footer are repeated in every page, so change them in all five.
+The header and footer are repeated in every page, so change them in all eleven.
 
 ## Preview
 
