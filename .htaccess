@@ -1,0 +1,4 @@
+# Apache hosting only: covers images and other files that cannot hold a meta tag.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
