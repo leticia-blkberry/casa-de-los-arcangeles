@@ -54,10 +54,10 @@ a.ico:hover,.tel:hover .ico{background:var(--deep)}
 .top nav a{color:#fff;text-decoration:none;padding:11px 16px}
 .top nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .top nav a[aria-current]{color:var(--accent-soft);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:7px}
-.top nav .cta{margin-left:10px;padding:9px 22px;border:2px solid var(--accent);border-radius:24px 24px 24px 4px;background:var(--accent);color:var(--deep);font-weight:600}
-.top nav .cta:hover{background:#cda7a7;border-color:#cda7a7;text-decoration:none}
-.top nav .cta[aria-current]{background:#fff;border-color:#fff;color:var(--plum);text-decoration:none}
-.menu{display:none;min-height:44px;padding:8px 18px;background:var(--plum);border:2px solid #fff;border-radius:22px 22px 22px 4px;color:#fff;font:600 1rem Figtree,system-ui,sans-serif}
+.top nav .cta{margin-left:10px;padding:11px 24px;border:0;border-radius:24px 24px 24px 4px;background:var(--accent);color:var(--deep);font-weight:600}
+.top nav .cta:hover{background:#cda7a7;text-decoration:none}
+.top nav .cta[aria-current]{background:#fff;color:var(--plum);text-decoration:none}
+.menu{display:none;min-height:44px;padding:10px 20px;background:var(--accent);border:0;border-radius:22px 22px 22px 4px;color:var(--deep);font:600 1rem Figtree,system-ui,sans-serif}
 footer{background:var(--plum);color:#f0e5f6;border-top:1px solid #8c6da6}
 .foot{max-width:1240px;margin:auto;padding:56px max(5vw,20px) 24px;display:grid;grid-template-columns:1fr 1fr 1.4fr 1fr;gap:32px}
 .foot img{width:150px}
