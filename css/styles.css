@@ -269,6 +269,38 @@ footer{position:relative;z-index:1;box-shadow:0 -6px 22px rgba(20,5,32,.38)}
   .cols{columns:1}
 }
 
+/* Specialty icons: each moves once on arrival (js/main.js adds .play) and again on hover or focus */
+@media(prefers-reduced-motion:no-preference){
+  .skills li:nth-child(2){--d:.12s}.skills li:nth-child(3){--d:.24s}.skills li:nth-child(4){--d:.36s}.skills li:nth-child(5){--d:.48s}.skills li:nth-child(6){--d:.6s}
+  .skills a:is(:hover,:focus-visible){--d:0s}
+  .petal{transform-origin:32px 54px}
+  .bob{transform-origin:32px 7px}
+  .card{transform-origin:36px 56px}
+  .orb,.star,.num,.flap{transform-box:fill-box;transform-origin:center}
+  .flap{transform-origin:94% 88%}
+  .spiral{stroke-dasharray:1.02}
+  .skills :is(.play,a:hover,a:focus-visible){
+    & .petal{animation:bloom .9s cubic-bezier(.2,.8,.2,1) calc(var(--d,0s) + var(--n)*.14s) backwards}
+    & .orb{animation:float 1.3s ease-out calc(var(--d,0s) + .5s) backwards}
+    & .spiral{animation:draw 1.3s ease-in-out var(--d,0s) backwards}
+    & .bob{animation:swing 2.4s ease-in-out var(--d,0s)}
+    & .arcs{animation:glow 1.2s ease-in-out var(--d,0s) 2}
+    & .flap{animation:flap 1.5s ease-in-out var(--d,0s)}
+    & .card{animation:deal .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) backwards}
+    & .star{animation:twinkle 1.1s ease-out calc(var(--d,0s) + .35s) backwards}
+    & .num{animation:pop .7s cubic-bezier(.3,1.5,.5,1) calc(var(--d,0s) + var(--n)*.2s) backwards}
+  }
+}
+@keyframes bloom{from{transform:scale(.25);opacity:0}}
+@keyframes float{from{transform:translateY(16px) scale(.3);opacity:0}60%{transform:translateY(-3px);opacity:1}}
+@keyframes draw{from{stroke-dashoffset:1.02}to{stroke-dashoffset:0}}
+@keyframes swing{15%{transform:rotate(17deg)}38%{transform:rotate(-13deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+@keyframes glow{50%{opacity:.3}}
+@keyframes flap{25%{transform:rotate(12deg) scaleY(.86)}50%{transform:rotate(-7deg) scaleY(1.05)}75%{transform:rotate(5deg) scaleY(.95)}}
+@keyframes deal{from{transform:rotate(16deg)}}
+@keyframes twinkle{from{transform:scale(0) rotate(-90deg)}60%{transform:scale(1.25) rotate(8deg)}}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+
 /* Titles rise in word by word; js/main.js marks every h2 and h3 */
 @media(prefers-reduced-motion:no-preference){
   h1 span,.rise.in span{display:inline-block;animation:rise .7s cubic-bezier(.2,.7,.2,1) calc(var(--i)*70ms) backwards}

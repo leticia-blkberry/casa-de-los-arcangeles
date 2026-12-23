@@ -66,4 +66,16 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
     title.classList.add('rise');
     seen.observe(title);
   }
+
+  // Specialty icons move once when they arrive. The class then comes off, so
+  // hovering can play them again.
+  const icons = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      icons.unobserve(target);
+      target.classList.add('play');
+      setTimeout(() => target.classList.remove('play'), 3400);
+    }
+  }, { threshold: 0.35 });
+  for (const list of document.querySelectorAll('.skills ul')) icons.observe(list);
 }
