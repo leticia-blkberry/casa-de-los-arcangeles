@@ -6,15 +6,26 @@ menu.addEventListener('click', () => {
   menu.setAttribute('aria-expanded', nav.classList.toggle('open'));
 });
 
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    nav.classList.remove('open');
+    menu.setAttribute('aria-expanded', 'false');
+    menu.focus();
+  }
+});
+
+const notice = document.getElementById('aviso');
 for (const button of document.querySelectorAll('.copy')) {
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(button.dataset.copy);
       button.textContent = 'Copiada';
+      notice.textContent = 'CLABE copiada';
     } catch {
       button.textContent = 'Cópiala a mano';
+      notice.textContent = 'No se pudo copiar. Selecciona la CLABE y cópiala a mano.';
     }
-    setTimeout(() => { button.textContent = 'Copiar'; }, 2500);
+    setTimeout(() => { button.textContent = 'Copiar'; notice.textContent = ''; }, 2500);
   });
 }
 
