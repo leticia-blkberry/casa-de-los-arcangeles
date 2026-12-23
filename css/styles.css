@@ -58,10 +58,9 @@ footer a{color:inherit;display:inline-block;padding-block:4px;overflow-wrap:anyw
 .hero{background:var(--lilac);color:var(--ink);display:grid;grid-template-columns:1fr 1.15fr;min-height:min(680px,calc(100vh - 120px))}
 .say{padding:48px 2vw 72px max(5vw,20px,calc((100vw - 1240px)/2 + 62px));align-self:center}
 .say p{font-size:1.2rem;color:var(--soft);max-width:40ch;margin-bottom:1.6em}
-.wing{align-self:start;justify-self:end;width:100%;height:auto;max-height:clamp(600px,calc(100vh - 124px),960px);padding:28px 16px 28px 0;position:relative;z-index:6;pointer-events:none}
-.wing .rim{fill:none;stroke:var(--plum);stroke-width:17;stroke-linejoin:round}
-.wing .edge{fill:none;stroke:#fff;stroke-width:9;stroke-linejoin:round;shape-rendering:geometricPrecision}
-.wing .hub{fill:#fff;stroke:#fff;stroke-width:9;stroke-linejoin:round}
+.wing{align-self:start;justify-self:end;width:100%;height:auto;max-height:clamp(600px,calc(100vh - 104px),960px);padding:16px 16px 20px 0;position:relative;z-index:6;pointer-events:none}
+.wing .edge{fill:none;stroke:var(--plum);stroke-width:9;stroke-linejoin:round;shape-rendering:geometricPrecision}
+.wing .hub{fill:var(--plum);stroke:var(--plum);stroke-width:9;stroke-linejoin:round}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin-top:32px}
 .three p{margin:0}
 .tint{background:var(--lilac)}
