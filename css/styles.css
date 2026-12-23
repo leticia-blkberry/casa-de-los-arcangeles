@@ -57,9 +57,8 @@ footer a{color:inherit;display:inline-block;padding-block:4px;overflow-wrap:anyw
 .hero{background:var(--plum);color:#fff;display:grid;grid-template-columns:1fr 1fr;min-height:min(680px,calc(100vh - 120px))}
 .say{padding:48px 5vw 72px max(5vw,20px,calc((100vw - 1240px)/2 + 62px));align-self:center}
 .say p{font-size:1.2rem;color:#eadcf2;max-width:40ch;margin-bottom:1.6em}
-.wing{align-self:center;width:100%;height:auto;max-height:700px;padding:0 2vw 28px 0}
-.wing .edge{fill:var(--gold);stroke:var(--gold);transform:translate(-14px,14px)}
-.wing .quills{fill:none;stroke:var(--plum);stroke-width:5}
+.wing{align-self:start;justify-self:end;width:100%;height:auto;max-height:clamp(600px,calc(100vh - 76px),960px);margin-top:-34px;padding:0 0 24px;position:relative;z-index:6;pointer-events:none}
+.wing .edge{fill:var(--gold);stroke:var(--gold);stroke-width:43;stroke-linejoin:round}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin-top:32px}
 .three p{margin:0}
 .tint{background:var(--lilac)}
@@ -159,7 +158,7 @@ input,select,textarea{width:100%;min-height:48px;padding:11px 14px;margin-bottom
   .js .top nav:not(.open){display:none}
   .hero,.three,.nighthead,.home-t,.talge .wrap,.trips,.course,.two,.ther,.acc,.contact{grid-template-columns:minmax(0,1fr)}
   .say{padding:28px 20px 36px}
-  .wing{padding:0 12px 32px}
+  .wing{margin:0;padding:0 20px 32px;max-height:none}
   .course .pic img{aspect-ratio:4/3;object-position:50% 25%}
   .foot{grid-template-columns:1fr 1fr}
   .side img:nth-child(n+2){display:none}
