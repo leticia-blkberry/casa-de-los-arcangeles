@@ -1,19 +1,19 @@
-@font-face{font-family:Marcellus;src:url(../fonts/marcellus.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cinzel;src:url(../fonts/cinzel.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Figtree;src:url(../fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 
 :root{
   --plum:#5a3778; --deep:#321c45; --lilac:#f1e8f6; --line:#d9c6e2;
   --ink:#2a1535; --soft:#614d6c; --accent:#bc8f8f; --accent-soft:#ecd9d9; --red:#c9301a;
-  --display:Marcellus,Georgia,serif;
+  --display:Cinzel,Georgia,serif;
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
-h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.12;margin:0 0 .5em;text-wrap:balance}
-h1{font-size:clamp(2.4rem,5.4vw,4.2rem)}
-h2{font-size:clamp(1.8rem,3.4vw,2.7rem)}
-h3{font-size:1.35rem}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.16;letter-spacing:-.03em;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(2rem,4.5vw,3.7rem)}
+h2{font-size:clamp(1.55rem,2.9vw,2.35rem)}
+h3{font-size:1.25rem}
 p{margin:0 0 1em;max-width:65ch}
 ul{margin:0 0 1.2em;padding-left:1.2em}
 li{margin-bottom:.35em}
@@ -49,7 +49,7 @@ form{margin:0}
 footer{background:var(--plum);color:#f0e5f6;border-top:1px solid #8c6da6}
 .foot{max-width:1240px;margin:auto;padding:56px max(5vw,20px) 24px;display:grid;grid-template-columns:1fr 1fr 1.4fr 1fr;gap:32px}
 .foot img{width:150px}
-.foot h2{font-size:1.25rem;color:#fff}
+.foot h2{font-size:1.1rem;color:#fff}
 footer a{color:inherit;display:inline-block;padding-block:4px;overflow-wrap:anywhere}
 .legal{max-width:1240px;margin:auto;padding:0 max(5vw,20px) 32px;font-size:.9rem}
 
@@ -58,7 +58,8 @@ footer a{color:inherit;display:inline-block;padding-block:4px;overflow-wrap:anyw
 .say{padding:48px 2vw 72px max(5vw,20px,calc((100vw - 1240px)/2 + 62px));align-self:center}
 .say p{font-size:1.2rem;color:#eadcf2;max-width:40ch;margin-bottom:1.6em}
 .wing{align-self:start;justify-self:end;width:100%;height:auto;max-height:clamp(600px,calc(100vh - 76px),960px);margin-top:-34px;padding:0 16px 24px 0;position:relative;z-index:6;pointer-events:none}
-.wing .edge{fill:var(--accent);stroke:var(--accent);stroke-width:46;stroke-linejoin:round}
+.wing .edge{fill:none;stroke:#fff;stroke-width:9;stroke-linejoin:round;shape-rendering:geometricPrecision}
+.wing .hub{fill:#fff;stroke:#fff;stroke-width:9;stroke-linejoin:round}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin-top:32px}
 .three p{margin:0}
 .tint{background:var(--lilac)}
@@ -88,7 +89,7 @@ footer a{color:inherit;display:inline-block;padding-block:4px;overflow-wrap:anyw
 .talge dl{display:flex;flex-wrap:wrap;gap:8px 40px}
 .talge dl div{border:0;padding:0}
 .talge dt,.talge .small{color:var(--deep)}
-.talge dd{font:400 1.8rem/1.2 var(--display)}
+.talge dd{font:500 1.6rem/1.2 var(--display);letter-spacing:-.02em}
 .talge .btn:not(.alt){background:var(--plum);border-color:var(--plum);color:#fff}
 .talge .btn:not(.alt):hover{background:var(--deep)}
 .talge .btn.alt{border-color:var(--deep);color:var(--deep)}
@@ -107,14 +108,14 @@ footer a{color:inherit;display:inline-block;padding-block:4px;overflow-wrap:anyw
 .course{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.3fr) minmax(0,.8fr);gap:clamp(24px,3.4vw,48px);align-items:start;padding-bottom:clamp(48px,6vw,80px);margin-bottom:clamp(48px,6vw,80px);border-bottom:1px solid var(--line)}
 .course:last-child{border:0;margin:0;padding:0}
 .course .pic img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:0 0 0 96px}
-.course h2{font-size:clamp(1.7rem,2.8vw,2.3rem)}
+.course h2{font-size:clamp(1.45rem,2.3vw,1.9rem)}
 .kind{color:var(--red);font-weight:600;margin-bottom:.4em}
 .night .kind{color:var(--accent-soft)}
 .price{background:var(--lilac);padding:24px;border-radius:0 0 0 48px}
 .price .btn{width:100%}
 .price form{margin-top:10px}
 .price p{font-size:.95rem}
-blockquote{margin:0 0 1.2em;font:400 1.3rem/1.4 var(--display);color:var(--plum)}
+blockquote{margin:0 0 1.2em;font:500 1.15rem/1.5 Figtree,system-ui,sans-serif;color:var(--plum)}
 cite{display:block;font:600 .95rem Figtree,system-ui,sans-serif;margin-top:.5em}
 summary{cursor:pointer;font-weight:600;padding:13px 0;border-top:1px solid var(--line)}
 details>div{padding-bottom:12px}
