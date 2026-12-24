@@ -49,7 +49,7 @@ form{margin:0}
 .bar .ico{background:var(--lilac)}
 .bar .ico svg{fill:var(--plum)}
 .ico svg{width:16px;height:16px;fill:var(--deep)}
-.top{display:flex;align-items:center;justify-content:space-between;background:var(--plum);padding:6px max(5vw,20px,calc((100vw - 1240px)/2 + 62px));position:relative;z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between;background:#5a3778e0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:0 0 3em 3em;padding:6px max(5vw,20px,calc((100vw - 1240px)/2 + 62px));position:relative;z-index:5}
 .logo img{height:112px;width:auto}
 .top nav{display:flex;gap:6px}
 .top nav a{color:#fff;text-decoration:none;padding:11px 16px}
@@ -249,9 +249,10 @@ footer{position:relative;z-index:1;border-radius:3em 3em 0 0;box-shadow:0 -6px 2
   .bar .num{display:none}
   .social{gap:6px}
   .js .menu{display:block}
-  .top{flex-wrap:wrap}
+  .top{flex-wrap:wrap;padding-bottom:14px}
+  .top:has(.open){background:var(--plum);border-radius:0}
   .top nav{width:100%;flex-direction:column;padding-top:10px}
-  .js .top nav{position:absolute;inset:100% 0 auto;max-height:calc(100vh - 160px);overflow:auto;padding:4px 20px 18px;background:var(--plum);box-shadow:0 14px 20px rgba(20,5,32,.38)}
+  .js .top nav{position:absolute;inset:100% 0 auto;max-height:calc(100vh - 160px);overflow:auto;padding:4px 20px 32px;background:var(--plum);border-radius:0 0 3em 3em;box-shadow:0 14px 20px rgba(20,5,32,.38)}
   .js .top nav:not(.open){display:none}
   .hero,.about,.nighthead,.home-t,.talge .wrap,.trips,.spec,.course,.two,.ther,.acc,.contact{grid-template-columns:minmax(0,1fr)}
   .top nav .cta{margin:8px 0 6px;text-align:center}
@@ -358,6 +359,12 @@ footer{position:relative;z-index:1;border-radius:3em 3em 0 0;box-shadow:0 -6px 2
 /* Sticky header: the top bar scrolls away, the logo and menu stay.
    Short screens (a phone on its side, 400% zoom) keep the header in place. */
 header{position:relative;z-index:8}
+/* The first section runs up behind the see-through header and its rounded corners */
+.js{--head:124px}
+@media(max-width:760px){.js{--head:115px}}
+.js header{margin-bottom:calc(-1*var(--head))}
+.js :is(.hero,.intro){padding-top:var(--head)}
+.js .hero{min-height:calc(min(680px,100vh - 154px) + var(--head))}
 @media screen and (min-height:481px){
   .js header{position:sticky;top:-44px}
   .js header:has(.bar :focus-visible){top:0}
