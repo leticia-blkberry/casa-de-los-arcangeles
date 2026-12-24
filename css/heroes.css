@@ -10,7 +10,7 @@
 
 /* 1. Respira: the wings and the aura open and close at the pace of a calm breath */
 /* Low enough that the white icon is always on the purple wave */
-.respira .pausa{right:auto;left:calc(max(5vw,20px,calc((100vw - 1240px)/2 + 62px)) - 10px);bottom:max(0px,calc(clamp(56px,8vw,120px)*.28 - 22px))}
+.respira .pausa{right:clamp(4px,2.4vw,44px);bottom:max(0px,calc(clamp(56px,8vw,120px)*.28 - 22px))}
 .respira{position:relative;isolation:isolate;overflow:clip;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;min-height:max(620px,min(860px,calc(100vh - 44px)));background:linear-gradient(115deg,#f6eff9 0,#e9daf4 48%,#cfb3e6 100%);color:var(--ink)}
 .js .respira{padding-top:var(--head)}
 .dice{position:relative;z-index:3;padding:32px 0 clamp(90px,10vw,150px) max(5vw,20px,calc((100vw - 1240px)/2 + 62px))}
@@ -96,7 +96,7 @@
   .aura,.sola .aura,.halo{left:50%;top:72%}
   .halo{width:200vw}
   .sola .angel img{height:94%}
-  .respira .pausa{left:14px}
+  .respira .pausa{right:4px}
 }
 @media(max-width:350px){.florece ul{grid-template-columns:1fr 1fr}.florece li:nth-child(n){--a:0deg;translate:none}}
 @media(forced-colors:active){.pausa,.florece b{border:1px solid ButtonText}}
@@ -107,14 +107,15 @@
 .js .cine{padding-top:var(--head)}
 .cine-v{position:absolute;inset:0;z-index:-1;background:var(--ink);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V52C1382 40 1310 48 1218 74S800 112 610 66S190 8 0 74Z'/%3E%3C/svg%3E");-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--ola) + 1px) no-repeat,var(--m) bottom/100% var(--ola) no-repeat;mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--ola) + 1px) no-repeat,var(--m) bottom/100% var(--ola) no-repeat}
 .cine video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.cine-v::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(50,24,70,.8) 0,rgba(50,24,70,.74) 48%,rgba(74,40,104,.34) 84%,rgba(74,40,104,.28))}
+/* The first layer shades the corner behind the pause icon, so it shows on bright frames */
+.cine-v::after{content:"";position:absolute;inset:0;background:radial-gradient(circle 190px at calc(100% - clamp(4px,2.4vw,44px) - 22px) calc(100% - var(--ola) - 30px),rgba(50,24,70,.72) 0 18%,rgba(50,24,70,0)),linear-gradient(90deg,rgba(50,24,70,.8) 0,rgba(50,24,70,.74) 48%,rgba(74,40,104,.34) 84%,rgba(74,40,104,.28))}
 .cine-t{padding:32px max(5vw,20px,calc((100vw - 1240px)/2 + 62px)) calc(var(--ola) + 64px)}
 .cine h1{font-size:clamp(2rem,4.2vw,3.4rem)}
 .cine-t p{max-width:min(44ch,50vw);margin:0;font-size:1.2rem;color:#fff}
-.cine .jump{max-width:min(680px,54vw)}
+.cine .acts{margin-top:28px}
 .cine .back a{color:#fff}
 .cine .spec-top h1{font-size:clamp(1.9rem,4vw,3.2rem)}
-.cine .pausa{right:auto;left:calc(max(5vw,20px,calc((100vw - 1240px)/2 + 62px)) - 10px);bottom:calc(var(--ola) + 8px)}
+.cine .pausa{right:clamp(4px,2.4vw,44px);bottom:calc(var(--ola) + 8px)}
 /* Over a dark video the see-through header would darken; this keeps its usual color */
 :where(body:has(.cine)) .top{background:#6c4d87}
 @media(prefers-reduced-motion:reduce){.cine .pausa{display:grid}}
@@ -123,6 +124,6 @@
   .cine-v::after{background:rgba(50,24,70,.74)}
   .cine-t{padding:32px 20px calc(var(--ola) + 60px)}
   .cine h1{font-size:clamp(1.8rem,8.4vw,2.6rem)}
-  .cine-t p,.cine .jump{max-width:none}
-  .cine .pausa{left:10px;bottom:calc(var(--ola) + 4px)}
+  .cine-t p{max-width:none}
+  .cine .pausa{right:4px;bottom:calc(var(--ola) + 4px)}
 }

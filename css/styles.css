@@ -172,8 +172,8 @@ footer a{color:inherit;display:inline-block;padding-block:4px;overflow-wrap:anyw
 .ask{grid-column:1/-1;margin:0}
 .skills [aria-current]{color:var(--accent-soft)}
 .skills [aria-current]::after{display:none}
-.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.jump a{background:#fff;color:var(--plum);text-decoration:none;border-radius:22px 22px 22px 4px;padding:9px 16px;font-size:.95rem}
+.jump{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:clamp(40px,5vw,72px)}
+.jump a{background:var(--accent);color:var(--deep);text-decoration:none;border-radius:22px 22px 22px 4px;padding:9px 16px;font-size:.95rem}
 .course{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.3fr) minmax(0,.8fr);gap:clamp(24px,3.4vw,48px);align-items:start;padding-bottom:clamp(48px,6vw,80px);margin-bottom:clamp(48px,6vw,80px);border-bottom:1px solid var(--line)}
 .course:last-child{border:0;margin:0;padding:0}
 .course .pic img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px 24px 24px 96px}
@@ -243,7 +243,7 @@ footer{position:relative;z-index:1;border-radius:3em 3em 0 0;box-shadow:0 -6px 2
 :is(.btn,.top .cta,.menu,.copy,.jump a,a.ico,.tel .ico):not(#_){--shine:.55;background-image:linear-gradient(112deg,transparent 40%,rgba(255,255,255,var(--shine)) 50%,transparent 60%);background-size:300% 100%;background-position:100% 0;background-repeat:no-repeat;background-origin:border-box;transition:background-color .25s,box-shadow .25s,transform .25s}
 @media(hover:hover){
   :is(.btn,.top .cta,.menu,.copy,.jump a,a.ico):not(#_):hover,.tel:hover .ico:not(#_){--shine:.8;background-color:var(--glass,rgba(178,140,212,.6));color:var(--on,var(--deep));-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -10px 18px -8px rgba(255,255,255,.35),0 8px 22px rgba(33,12,48,.28);transform:translateY(-2px);text-decoration:none;background-position:0 0;transition:background-color .25s,box-shadow .25s,transform .25s,background-position .7s ease-out}
-  .btn.alt,.copy,.jump a{--glass:rgba(90,55,120,.16);--on:var(--plum)}
+  .btn.alt,.copy{--glass:rgba(90,55,120,.16);--on:var(--plum)}
   .top .cta,.menu,.night .btn,.ico{--glass:rgba(255,255,255,.2);--on:#fff}
   :is(.top .cta,.menu,.night .btn,.foot .ico,.ico,.talge .btn:not(.alt),:is(.price,.lila) .btn:not(.alt)):not(#_):hover{--shine:.35}
   :is(.talge,.price,.lila) .btn:not(.alt){--glass:rgba(90,55,120,.82);--on:#fff}
