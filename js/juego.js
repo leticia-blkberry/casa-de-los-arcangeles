@@ -14,10 +14,17 @@ const FEATHERS = [
 ];
 const ROUNDS = FEATHERS.length;
 
-// The words on the card at the end. Change them here.
-const MESSAGE = ['Las Siete Plumas', 'Vibran Contigo'];
-const THANKS = ['Gracias por detenerte', 'un momento a escuchar.'];
-const INVITE = 'Desperté las siete plumas de La Casa de los Arcángeles. Date un momento para escucharlas:';
+// The card at the end: one message per archangel, in the order of the feathers.
+// Title, then the text in two short lines. Change the words here.
+const MESSAGES = [
+  ['Confía en Tu Fuerza', 'Hoy puedes dar un paso', 'con calma.'],
+  ['Mira con Ojos Nuevos', 'También hay belleza', 'en lo sencillo.'],
+  ['Trátate con Cariño', 'El amor también', 'empieza en ti.'],
+  ['Escucha Tu Voz', 'Di con suavidad', 'lo que es verdad para ti.'],
+  ['Respira y Descansa', 'Cuidarte también', 'es avanzar.'],
+  ['Vuelve a Tu Centro', 'La paz cabe en', 'un momento de silencio.'],
+  ['Suelta lo que Pesa', 'Cada día permite', 'empezar de nuevo.'],
+];
 const LINK = `${base}#siete-plumas`;
 const INHALE = 3000;
 const EXHALE = 4000;
@@ -38,9 +45,9 @@ dialog.innerHTML = `
 <p>Escucha la melodía y repítela. Cada ronda despierta una pluma más.</p></div>
 <div class="abanico" role="group" aria-label="Plumas">${FEATHERS.map(([name, color, hex], i) => `<button class="p7" type="button" style="--c:${hex};--a:${(i - 3) * 25}deg;--n:${i}" aria-label="${i + 1}, ${name}, ${color}"><svg viewBox="0 0 100 260" aria-hidden="true"><path class="cuerpo" d="M54 3C80 22 97 70 93 116L74 128L91 130C89 152 85 168 78 182L62 188L73 193C66 206 58 214 50 218C41 214 32 205 26 192L36 184L22 182C12 160 6 134 8 106L27 104L9 94C12 56 28 18 54 3Z"/><path class="nervio" d="M53 22C49 90 49 160 50 258M51 66L74 40M50 94L84 64M50 122L82 96M50 150L78 146M50 178L70 166M51 72L32 50M50 100L20 78M50 128L20 118M50 156L22 142M50 184L32 170"/></svg><b>${i + 1}</b></button>`).join('')}
 <div class="cuenco"><i></i><i></i><i></i><p class="cuenta"><b class="ronda">7</b><span class="ronda-texto">plumas</span></p><p class="nombre" aria-hidden="true"></p></div></div>
-<img class="tarjeta" width="1080" height="1350" alt="Tarjeta: ${MESSAGE.join(' ')}. ${THANKS.join(' ')}" hidden>
+<img class="tarjeta" width="1080" height="1350" alt="" hidden>
 <div class="juego-pie"><p class="juego-aviso" role="status">Toca las plumas para probar su sonido.</p>
-<div class="acts"><a class="btn compartir" href="https://wa.me/?text=${encodeURIComponent(`${INVITE} ${LINK}`)}" target="_blank" rel="noopener" hidden>Enviar por WhatsApp<span class="sr"> (se abre en otra pestaña)</span></a><a class="btn alt guardar" download="las-siete-plumas.jpg" hidden>Guardar tarjeta</a><button class="btn jugar" type="button" autofocus>Comenzar</button><button class="btn alt sonido" type="button" aria-pressed="true">Sonido: sí</button><a class="btn alt premio" href="${base}angelologia" hidden>Conocer la Angelología</a></div></div>
+<div class="acts"><a class="btn compartir" target="_blank" rel="noopener" hidden>Enviar por WhatsApp<span class="sr"> (se abre en otra pestaña)</span></a><a class="btn alt guardar" hidden>Guardar tarjeta</a><button class="btn jugar" type="button" autofocus>Comenzar</button><button class="btn alt sonido" type="button" aria-pressed="true">Sonido: sí</button><a class="btn alt premio" href="${base}angelologia" hidden>Conocer la Angelología</a></div></div>
 </div>`;
 document.body.append(dialog);
 
@@ -166,9 +173,17 @@ const picture = (src) => new Promise((resolve) => {
   img.src = base + src;
 });
 
-// Draws the card once, the first time someone finishes.
-let drawing;
-const drawCard = () => drawing ??= (async () => {
+// Each game gives a different archangel until all seven have appeared.
+let unseen = [];
+const chooseNote = () => {
+  if (!unseen.length) unseen = FEATHERS.map((_, note) => note);
+  return unseen.splice(Math.floor(Math.random() * unseen.length), 1)[0];
+};
+
+let shared; // what the share button sends
+const drawCard = async (note) => {
+  const [name, , hue] = FEATHERS[note];
+  const [title, ...lines] = MESSAGES[note];
   const [logo, plumage] = await Promise.all([
     picture('images/logo-blanco.png'),
     picture('images/plumas-moradas.webp'),
@@ -198,8 +213,9 @@ const drawCard = () => drawing ??= (async () => {
     pen.rotate((i - 3) * 25 * Math.PI / 180);
     pen.scale(1.42, 1.42);
     pen.translate(-50, -345);
+    pen.globalAlpha = i === note ? 1 : 0.38;
     pen.shadowColor = color;
-    pen.shadowBlur = 34;
+    pen.shadowBlur = i === note ? 70 : 0;
     pen.fillStyle = color;
     pen.fill(body);
     pen.shadowBlur = 0;
@@ -209,40 +225,50 @@ const drawCard = () => drawing ??= (async () => {
     pen.stroke(veins);
     pen.restore();
   });
-  pen.fillStyle = '#d9c2ec';
+  pen.fillStyle = hue;
   pen.beginPath();
   pen.arc(540, 610, 84, 0, 7);
   pen.fill();
   pen.textAlign = 'center';
   pen.fillStyle = '#2a1535';
   pen.font = '700 92px Cinzel, serif';
-  pen.fillText('7', 540, 642);
+  pen.fillText(note + 1, 540, 642);
+  pen.fillStyle = hue;
+  pen.font = '500 44px Figtree, sans-serif';
+  pen.fillText(`Arcángel ${name}`, 540, 780);
   pen.fillStyle = '#fff';
   pen.font = '700 80px Cinzel, serif';
-  MESSAGE.forEach((line, i) => pen.fillText(line, 540, 815 + i * 92));
-  pen.font = '500 40px Figtree, sans-serif';
-  THANKS.forEach((line, i) => pen.fillText(line, 540, 985 + i * 54));
+  pen.font = `700 ${Math.min(80, Math.floor(80 * 920 / pen.measureText(title).width))}px Cinzel, serif`;
+  pen.fillText(title, 540, 874);
+  pen.font = '500 46px Figtree, sans-serif';
+  lines.forEach((line, i) => pen.fillText(line, 540, 954 + i * 60));
   if (logo) pen.drawImage(logo, 540 - 95, 1080, 190, 190 * logo.height / logo.width);
   const blob = await new Promise((resolve) => { canvas.toBlob(resolve, 'image/jpeg', 0.92); });
-  const file = new File([blob], 'las-siete-plumas.jpg', { type: 'image/jpeg' });
+  URL.revokeObjectURL(card.src);
   save.href = card.src = URL.createObjectURL(blob);
+  save.download = `pluma-de-${name.toLowerCase()}.jpg`;
+  card.alt = `Tarjeta del arcángel ${name}. ${title}. ${lines.join(' ')}`;
   await card.decode().catch(() => {});
+  const text = `Mi pluma fue la de ${name}: «${title}». Despierta las tuyas en La Casa de los Arcángeles: ${LINK}`;
+  shared = { files: [new File([blob], save.download, { type: 'image/jpeg' })], text };
+  share.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
   // Phones can send the picture itself; elsewhere the button opens WhatsApp with the link.
-  if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
+  if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: shared.files })) {
     share.textContent = 'Compartir tarjeta';
     share.removeAttribute('target');
     share.setAttribute('role', 'button');
-    share.addEventListener('click', (event) => {
-      event.preventDefault();
-      navigator.share({ files: [file], text: `${INVITE} ${LINK}` }).catch(() => {});
-    });
-    share.addEventListener('keydown', (event) => {
-      if (event.key !== ' ') return;
-      event.preventDefault();
-      share.click();
-    });
   }
-})();
+};
+share.addEventListener('click', (event) => {
+  if (share.getAttribute('role') !== 'button') return;
+  event.preventDefault();
+  navigator.share(shared).catch(() => {});
+});
+share.addEventListener('keydown', (event) => {
+  if (event.key !== ' ' || share.getAttribute('role') !== 'button') return;
+  event.preventDefault();
+  share.click();
+});
 
 const showCard = (visible) => {
   const inside = fan.contains(document.activeElement) || document.activeElement === mute;
@@ -272,17 +298,20 @@ const win = async () => {
     glow(note, 1500);
     await wait(170);
   }
+  const note = chooseNote();
   try {
-    await Promise.all([drawCard(), wait(1500)]);
+    await Promise.all([drawCard(note), wait(1500)]);
   } catch {
-    drawing = null; // no card, the feathers stay
-    return;
+    return; // no card, the feathers stay
   }
   if (id !== run) return;
   mood('tarjeta');
   showCard(true);
   dialog.scrollTo(0, 0);
-  status.textContent = 'Esta tarjeta es para ti. Guárdala o compártela.';
+  const words = document.createElement('span');
+  words.className = 'sr';
+  words.textContent = ` ${MESSAGES[note].join('. ').replace(/\. (?=[^.]*\.$)/, ' ')}`;
+  status.replaceChildren(`La pluma de ${FEATHERS[note][0]} es para ti.`, words);
 };
 
 const touch = async (note) => {
