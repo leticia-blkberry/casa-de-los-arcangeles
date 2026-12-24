@@ -32,7 +32,7 @@ After changing any CSS or JS file, run this so every page gets the change and br
 python3 _herramientas/actualizar.py
 ```
 
-Photos have smaller copies (`-480.webp`, `-800.webp`) that phones download, listed in each `srcset`. Hero images have a phone copy (`video-*-movil.webp`). When replacing a photo, replace its copies too.
+Photos have smaller copies (`-480.webp`, `-800.webp`) that phones download, listed in each `srcset`. Hero images have a phone copy (`video-*-movil.webp`). Each hero image is also named in the `preload` lines of the `<head>`. When replacing a photo, replace its copies too.
 
 When a therapy name, price or description changes, update the list in the `<head>` of `terapias.html` too.
 
