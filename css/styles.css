@@ -48,8 +48,8 @@ form{margin:0}
 .ico{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--accent);box-shadow:var(--sh-s)}
 .bar a.ico{min-height:32px}
 .ico svg{width:16px;height:16px;fill:var(--deep)}
-.top{display:flex;align-items:center;justify-content:space-between;background:var(--plum);padding:8px max(5vw,20px,calc((100vw - 1240px)/2 + 62px));position:relative;z-index:5}
-.logo img{height:97px;width:auto}
+.top{display:flex;align-items:center;justify-content:space-between;background:var(--plum);padding:6px max(5vw,20px,calc((100vw - 1240px)/2 + 62px));position:relative;z-index:5}
+.logo img{height:112px;width:auto}
 .top nav{display:flex;gap:6px}
 .top nav a{color:#fff;text-decoration:none;padding:11px 16px}
 .top nav a:hover{text-decoration:underline;text-underline-offset:6px}
@@ -240,7 +240,7 @@ footer{position:relative;z-index:1;box-shadow:0 -6px 22px rgba(20,5,32,.38)}
 }
 @media(max-width:760px){
   body{font-size:16px}
-  .logo img{height:83px}
+  .logo img{height:95px}
   .bar{gap:6px 10px;padding-inline:clamp(12px,5vw,20px);font-size:clamp(.78rem,3.6vw,.95rem)}
   .bar .num{display:none}
   .social{gap:6px}
