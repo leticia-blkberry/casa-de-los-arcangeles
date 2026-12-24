@@ -303,8 +303,12 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2p
   .js .top nav{position:absolute;inset:100% 0 auto;max-height:calc(100vh - 160px);overflow:auto;padding:4px 20px 32px;background:var(--plum);border-radius:0 0 3em 3em;box-shadow:0 14px 20px rgba(20,5,32,.38)}
   .js .top nav:not(.open){display:none}
   .hero,.about,.nighthead,.home-t,.talge .wrap,.trips,.spec,.course,.two,.ther,.acc,.contact{grid-template-columns:minmax(0,1fr)}
+  .top nav a:not(.cta){border-bottom:1px solid #a88cc0;padding:14px 4px}
   .top nav .cta{margin:8px 0 6px;text-align:center}
-  .circle img{aspect-ratio:4/3;height:auto;border-top-right-radius:0}
+  .top nav a:not(.cta)+.cta{margin-top:20px}
+  .about{margin-top:-2px;padding-top:30px}
+  .circle{padding-inline:20px}
+  .circle img{aspect-ratio:4/3;height:auto;border-radius:24px 24px 24px 90px}
   .spec img{aspect-ratio:4/3}
   .story{padding:36px 20px 8px}
   .skills{padding:28px 20px 48px}
