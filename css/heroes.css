@@ -127,3 +127,6 @@
   .cine-t p{max-width:none}
   .cine .pausa{right:4px;bottom:calc(var(--ola) + 4px)}
 }
+
+/* Even lines: no lone last word, and the same breaks before and after the fonts load */
+.cine-t p{text-wrap:balance}

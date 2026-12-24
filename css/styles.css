@@ -82,6 +82,12 @@ footer{background:#6c4d87;color:#f0e5f6}
 .reach a>span:last-child{text-decoration:underline;text-underline-offset:3px}
 .foot .reach a{text-decoration:none}
 footer a{color:inherit;display:inline-block;padding-block:4px;overflow-wrap:anywhere}
+.mapa{max-width:1240px;margin:auto;padding:8px max(5vw,20px) 24px;display:flex;flex-wrap:wrap;gap:20px clamp(40px,7vw,96px)}
+.mapa h2{font-size:1.1rem;color:#fff;margin-bottom:0}
+.mapa ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 24px}
+.mapa li{margin:0}
+.mapa a{text-decoration:none;padding-block:10px}
+.mapa a:is(:hover,[aria-current]){text-decoration:underline;text-underline-offset:5px}
 .legal{max-width:1240px;margin:auto;padding:0 max(5vw,20px) 32px;font-size:.9rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 32px}
 
 /* Home */
@@ -193,7 +199,11 @@ details>div{padding-bottom:12px}
 .lila .two{margin-block:40px}
 .lila .two form{margin-top:12px}
 :is(.night,.lila) .wrap.two{margin-block:0}
-.night p a{color:#fff}
+.night p a,.about p a,.cine-t p a{color:#fff}
+/* Links between related therapies, courses and specialties */
+.rel{font-size:.95rem}
+.rel a{display:inline-block;padding-block:2px;font-weight:600}
+.menu-t .rel{margin-top:4px}
 .lila .small{margin:20px 0 0}
 .ther{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,5vw,72px)}
 .side{display:grid;gap:20px;align-content:start}
