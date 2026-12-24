@@ -141,3 +141,4 @@ body:not(:has(>footer)){display:flex;flex-direction:column;min-height:100vh}
 body:not(:has(>footer)) main{flex:1;display:flex;flex-direction:column}
 body:not(:has(>footer)) main>:last-child{flex:1}
 .cine .acts .btn{--glass:rgba(90,55,120,.62);--on:#fff}
+.respira .linea{display:block}
