@@ -12,6 +12,24 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+// The open phone menu covers the page, so it closes when focus moves past it.
+document.querySelector('.top').addEventListener('focusout', (event) => {
+  if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+    nav.classList.remove('open');
+    menu.setAttribute('aria-expanded', 'false');
+  }
+});
+
+// Shrink the sticky header once the page has scrolled past it. The two limits
+// differ so it cannot flicker, and both sit below its full height.
+const header = document.querySelector('header');
+const fit = () => {
+  if (scrollY > 110) header.classList.add('small');
+  else if (scrollY < 85) header.classList.remove('small');
+};
+addEventListener('scroll', fit, { passive: true });
+fit();
+
 const notice = document.getElementById('aviso');
 for (const button of document.querySelectorAll('.copy')) {
   button.addEventListener('click', async () => {

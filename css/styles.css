@@ -7,7 +7,7 @@
   --display:Cinzel,Georgia,serif;
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
 /* Feathers stay put while the page scrolls; a fixed layer, because iPhones ignore background-attachment */
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../images/plumas.webp) center/cover;opacity:.2;pointer-events:none}
@@ -40,7 +40,7 @@ form{margin:0}
 .more{font-weight:600;padding-block:10px;display:inline-block}
 
 /* Header and footer */
-.bar{display:flex;align-items:center;gap:6px 28px;background:var(--ink);color:#fff;padding:5px max(5vw,20px,calc((100vw - 1240px)/2 + 62px));font-size:.95rem;font-weight:600}
+.bar{min-height:44px;display:flex;align-items:center;gap:6px 28px;background:var(--ink);color:#fff;padding:5px max(5vw,20px,calc((100vw - 1240px)/2 + 62px));font-size:.95rem;font-weight:600}
 .bar a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:34px}
 .bar a:hover{text-decoration:underline;text-underline-offset:4px}
 .social{display:flex;gap:10px;margin-left:auto}
@@ -63,8 +63,8 @@ footer{background:var(--plum);color:#f0e5f6;border-top:1px solid #8c6da6}
 .foot img{width:150px}
 .foot h2{font-size:1.1rem;color:#fff}
 .foot .social{margin:0;gap:12px}
-.foot .ico{display:inline-flex;width:44px;height:44px;padding:0;background:var(--accent)}
-.foot .ico svg{width:21px;height:21px;fill:var(--deep)}
+.foot .ico{display:inline-flex;width:44px;height:44px;padding:0;background:var(--lilac)}
+.foot .ico svg{width:21px;height:21px;fill:var(--plum)}
 .reach{display:grid;gap:8px;justify-items:start}
 .foot .reach :is(a,p){display:inline-flex;align-items:center;gap:12px;padding:0;margin:0}
 .foot .reach .ico{flex:none;width:36px;height:36px;transition:background-color .25s}
@@ -126,7 +126,7 @@ footer a{color:inherit;display:inline-block;padding-block:4px;overflow-wrap:anyw
 .menu-t{list-style:none;padding:0}
 .menu-t li{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:14px 0;margin:0;border-bottom:1px solid var(--line);align-items:baseline}
 .menu-t h3{margin:0}
-.menu-t li{scroll-margin-top:90px}
+.menu-t li{scroll-margin-top:20px}
 .menu-t li:target{background:var(--lilac);box-shadow:-16px 0 0 var(--lilac),16px 0 0 var(--lilac),-20px 0 0 var(--plum)}
 .tint .menu-t li:target{background:#fff;box-shadow:-16px 0 0 #fff,16px 0 0 #fff,-20px 0 0 var(--plum)}
 .menu-t span{font-weight:700;color:var(--plum);font-size:1.1rem}
@@ -248,6 +248,7 @@ footer{position:relative;z-index:1;box-shadow:0 -6px 22px rgba(20,5,32,.38)}
   .js .menu{display:block}
   .top{flex-wrap:wrap}
   .top nav{width:100%;flex-direction:column;padding-top:10px}
+  .js .top nav{position:absolute;inset:100% 0 auto;max-height:calc(100vh - 160px);overflow:auto;padding:4px 20px 18px;background:var(--plum);box-shadow:0 14px 20px rgba(20,5,32,.38)}
   .js .top nav:not(.open){display:none}
   .hero,.about,.nighthead,.home-t,.talge .wrap,.trips,.spec,.course,.two,.ther,.acc,.contact{grid-template-columns:minmax(0,1fr)}
   .top nav .cta{margin:8px 0 6px;text-align:center}
@@ -350,3 +351,21 @@ footer{position:relative;z-index:1;box-shadow:0 -6px 22px rgba(20,5,32,.38)}
 }
 /* Buttons have no outline; high-contrast modes drop fills, so they get one there */
 @media(forced-colors:active){.btn,.top .cta,.menu,.copy,.jump a,.ico{border:1px solid ButtonText}}
+
+/* Sticky header: the top bar scrolls away, the menu stays and gets shorter.
+   The margin gives back the height the logo loses, so the page never jumps.
+   Short screens (a phone on its side, 400% zoom) keep the header in place. */
+header{position:relative;z-index:5}
+@media screen and (min-height:481px){
+  .js header{position:sticky;top:-44px;overflow-anchor:none}
+  .js header:has(.bar :focus-visible){top:0}
+  header.small{margin-bottom:36px}
+  header.small .logo img{height:76px}
+}
+@media screen and (min-height:481px) and (max-width:760px){
+  header.small{margin-bottom:31px}
+  header.small .logo img{height:64px}
+}
+@media(prefers-reduced-motion:no-preference){
+  header.small,header.small .logo img{transition:height .25s ease-out,margin-bottom .25s ease-out}
+}
