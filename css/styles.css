@@ -18,7 +18,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:146px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Figtree,"Figtree A","Figtree R",system-ui,sans-serif;overflow-x:clip}
 /* Feathers stay put while the page scrolls; a fixed layer, because iPhones ignore background-attachment */
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../images/plumas.webp) center/cover;opacity:.08;pointer-events:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../images/plumas.webp) center/cover;opacity:.2;pointer-events:none}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.16;letter-spacing:-.03em;margin:0 0 .5em;text-wrap:balance}
 h1{font-size:clamp(2rem,4.5vw,3.7rem)}
@@ -382,6 +382,6 @@ header{position:relative;z-index:8}
    the fixed layer is cropped by the section, which also works on iPhones.
    Purple sections use a purple version so white text keeps its contrast. */
 :is(.hero,.tint,.talge,.about,.intro,.night){position:relative;clip-path:inset(0)}
-:is(.hero,.tint,.talge,.about,.intro,.night)::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../images/plumas.webp) center/cover;opacity:.08;pointer-events:none}
-:is(.about,.intro,.night)::before{background-image:url(../images/plumas-moradas.webp);opacity:.4}
+:is(.hero,.tint,.talge,.about,.intro,.night)::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../images/plumas.webp) center/cover;opacity:.2;pointer-events:none}
+:is(.about,.intro,.night)::before{background-image:url(../images/plumas-moradas.webp);opacity:.1}
 @media(forced-colors:active){body::before,:is(.hero,.tint,.talge,.about,.intro,.night)::before{display:none}}
