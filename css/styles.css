@@ -147,21 +147,30 @@ footer a{color:inherit;display:inline-block;padding-block:4px;overflow-wrap:anyw
 .talge dl div{border:0;padding:0}
 .talge dt,.talge .small{color:var(--deep)}
 .talge dd{font:500 1.6rem/1.2 var(--display);letter-spacing:-.02em}
-.talge .btn:not(.alt){background:var(--plum);color:#fff}
+:is(.talge,.price) .btn:not(.alt){background:var(--plum);color:#fff}
 .talge .btn.alt{color:var(--deep)}
 .talge .acts{margin-bottom:20px}
 .trips{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
 .trips img{border-radius:24px 120px 24px 24px}
 
 /* Inner pages */
-.intro{background:var(--plum);color:#fff}
-.intro .wrap{padding-block:clamp(32px,5vw,64px)}
-.intro p{font-size:1.15rem;color:#eadcf2;margin:0}
+/* The top bar icons stay small, but a tap just outside them still counts */
+.social .ico{position:relative}
+.social .ico::after{content:"";position:absolute;inset:-6px -3px}
+/* Inner pages open like the home page: lilac, with the logo's wing */
+.intro{background:var(--lilac);color:var(--ink)}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(24px,3vw,40px)}
+.intro p{font-size:1.15rem;color:var(--soft);margin:0}
+.wing.mini{width:clamp(250px,30vw,390px);padding:0;align-self:center;overflow:visible}
+.intro .sk{stroke:var(--plum);filter:none}
+.intro .sk :is(.f,text){fill:var(--plum)}
+.intro .sk .b{fill:var(--lilac)}
 .spec-top{display:flex;align-items:center;gap:clamp(20px,3.500vw,48px)}
 .spec-top .sk{width:clamp(76px,10vw,128px);height:clamp(76px,10vw,128px)}
-.spec-top h1{margin-bottom:.25em}
+.spec-top h1{margin-bottom:.25em;font-size:clamp(1.8rem,3.6vw,2.8rem)}
+.spec-top>div{min-width:0}
 .back{margin-bottom:.4em!important}
-.back a{color:var(--accent-soft);display:inline-block;padding-block:4px}
+.back a{color:var(--plum);display:inline-block;padding-block:4px}
 .spec{display:grid;grid-template-columns:.85fr 1fr;gap:clamp(28px,6vw,88px);align-items:center}
 .spec img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:24px 24px 24px clamp(90px,12vw,160px)}
 .spec .btn{margin-top:14px}
@@ -171,14 +180,14 @@ footer a{color:inherit;display:inline-block;padding-block:4px;overflow-wrap:anyw
 .skills [aria-current]{color:var(--accent-soft)}
 .skills [aria-current]::after{display:none}
 .jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.jump a{background:#775494;color:#fff;text-decoration:none;border-radius:22px 22px 22px 4px;padding:9px 16px;font-size:.95rem}
+.jump a{background:#fff;color:var(--plum);text-decoration:none;border-radius:22px 22px 22px 4px;padding:9px 16px;font-size:.95rem}
 .course{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.3fr) minmax(0,.8fr);gap:clamp(24px,3.4vw,48px);align-items:start;padding-bottom:clamp(48px,6vw,80px);margin-bottom:clamp(48px,6vw,80px);border-bottom:1px solid var(--line)}
 .course:last-child{border:0;margin:0;padding:0}
 .course .pic img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px 24px 24px 96px}
 .course h2{font-size:clamp(1.45rem,2.3vw,1.9rem)}
 .kind{color:var(--plum);font-weight:600;margin-bottom:.4em}
 .night .kind{color:var(--accent-soft)}
-.price{background:var(--lilac);padding:24px;border-radius:24px 24px 24px 48px}
+.price{background:var(--accent);padding:24px;border-radius:24px 24px 24px 48px}
 .price .btn{width:100%}
 .price form{margin-top:10px}
 .price p{font-size:.95rem}
@@ -200,7 +209,7 @@ details>div{padding-bottom:12px}
 .side img:last-child{border-bottom-left-radius:120px}
 .acc,.mp{list-style:none;padding:0;margin:28px 0 0}
 .acc{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.acc li{background:var(--lilac);padding:24px;margin:0;border-radius:24px 24px 24px 48px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;align-content:start}
+.acc li{background:var(--accent);padding:24px;margin:0;border-radius:24px 24px 24px 48px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;align-content:start}
 .acc h3,.acc p{margin:0;grid-column:1/-1}
 .acc .clabe{grid-column:1}
 .clabe span{display:block;font-size:.9rem;color:var(--soft)}
@@ -213,10 +222,15 @@ details>div{padding-bottom:12px}
 label{display:block;font-weight:600;margin:0 0 6px}
 input,select,textarea{width:100%;min-height:48px;padding:11px 14px;margin-bottom:18px;border:1px solid #8f7a9b;border-radius:4px;background:#fff;color:var(--ink);font:1rem/1.4 Figtree,"Figtree A","Figtree R",system-ui,sans-serif}
 .where a{overflow-wrap:anywhere}
+.where{background:var(--accent);padding:28px;border-radius:24px 24px 24px 72px;box-shadow:var(--sh);align-self:start}
+/* Lilac cards: darker small text and rules, so both stay readable */
+:is(.price,.acc,.where) :is(dt,.clabe span,p,li>p:last-child){color:var(--ink)}
+:is(.price,.where) dl div{border-color:#ab8ac4}
+.where dl{margin:0}.where dl div:last-child{border:0}
 
 /* Soft shadows; darker on purple so they still show */
 :root{--sh-s:0 4px 14px rgba(33,12,48,.27);--sh:0 10px 32px rgba(33,12,48,.27)}
-.bar,.top,.intro,.night,.about,footer{--sh-s:0 3px 12px rgba(20,5,32,.42);--sh:0 10px 30px rgba(20,5,32,.45)}
+.bar,.top,.night,.about,footer{--sh-s:0 3px 12px rgba(20,5,32,.42);--sh:0 10px 30px rgba(20,5,32,.45)}
 .top{box-shadow:0 4px 18px rgba(20,5,32,.38)}
 .btn,.copy,.menu,.jump a,.top nav .cta{box-shadow:var(--sh-s)}
 main img,.price,.acc li,.portrait{box-shadow:var(--sh)}
@@ -237,10 +251,10 @@ footer{position:relative;z-index:1;border-radius:3em 3em 0 0;box-shadow:0 -6px 2
 :is(.btn,.top .cta,.menu,.copy,.jump a,a.ico,.tel .ico):not(#_){--shine:.55;background-image:linear-gradient(112deg,transparent 40%,rgba(255,255,255,var(--shine)) 50%,transparent 60%);background-size:300% 100%;background-position:100% 0;background-repeat:no-repeat;background-origin:border-box;transition:background-color .25s,box-shadow .25s,transform .25s}
 @media(hover:hover){
   :is(.btn,.top .cta,.menu,.copy,.jump a,a.ico):not(#_):hover,.tel:hover .ico:not(#_){--shine:.8;background-color:var(--glass,rgba(178,140,212,.6));color:var(--on,var(--deep));-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -10px 18px -8px rgba(255,255,255,.35),0 8px 22px rgba(33,12,48,.28);transform:translateY(-2px);text-decoration:none;background-position:0 0;transition:background-color .25s,box-shadow .25s,transform .25s,background-position .7s ease-out}
-  .btn.alt,.copy{--glass:rgba(90,55,120,.16);--on:var(--plum)}
-  .top .cta,.menu,.jump a,.night .btn,.night .btn.alt,.ico{--glass:rgba(255,255,255,.2);--on:#fff}
-  :is(.top .cta,.menu,.jump a,.night .btn,.foot .ico,.ico,.talge .btn:not(.alt)):not(#_):hover{--shine:.35}
-  .talge .btn:not(.alt){--glass:rgba(90,55,120,.82);--on:#fff}
+  .btn.alt,.copy,.jump a{--glass:rgba(90,55,120,.16);--on:var(--plum)}
+  .top .cta,.menu,.night .btn,.night .btn.alt,.ico{--glass:rgba(255,255,255,.2);--on:#fff}
+  :is(.top .cta,.menu,.night .btn,.foot .ico,.ico,.talge .btn:not(.alt),.price .btn:not(.alt)):not(#_):hover{--shine:.35}
+  :is(.talge,.price) .btn:not(.alt){--glass:rgba(90,55,120,.82);--on:#fff}
   .talge .btn.alt{--glass:rgba(255,255,255,.4);--on:var(--deep)}
   a.ico:hover svg,.bar a:hover .ico svg,.bar a.ico:hover svg{fill:#fff}
   .reach a:hover .ico{background:rgba(255,255,255,.2)}
@@ -269,6 +283,8 @@ footer{position:relative;z-index:1;border-radius:3em 3em 0 0;box-shadow:0 -6px 2
   .top nav .cta{margin:8px 0 6px;text-align:center}
   .circle img{aspect-ratio:4/3;height:auto;border-top-right-radius:0}
   .spec-top{align-items:flex-start}
+  .intro .wrap{grid-template-columns:minmax(0,1fr)}
+  .wing.mini{width:min(68vw,280px);justify-self:center;padding:0}
   .spec img{aspect-ratio:4/3}
   .story{padding:36px 20px 8px}
   .skills{padding:28px 20px 48px}
@@ -386,5 +402,11 @@ header{position:relative;z-index:8}
    Purple sections use a purple version so white text keeps its contrast. */
 :is(.hero,.tint,.talge,.about,.intro,.night){position:relative;clip-path:inset(0)}
 :is(.hero,.tint,.talge,.about,.intro,.night)::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../images/plumas.webp) center/cover;opacity:.2;pointer-events:none}
-:is(.about,.intro,.night)::before{background-image:url(../images/plumas-moradas.webp);opacity:.1}
+:is(.about,.night)::before{background-image:url(../images/plumas-moradas.webp);opacity:.1}
 @media(forced-colors:active){body::before,:is(.hero,.tint,.talge,.about,.intro,.night)::before{display:none}}
+/* Tablets: the footer needs three columns, not four, for the address to fit */
+@media(min-width:761px) and (max-width:1000px){
+  .foot{grid-template-columns:auto 1fr auto;column-gap:40px}
+  .foot>:nth-child(4){grid-column:2/-1}
+}
+@media(max-width:350px){.skills ul{grid-template-columns:minmax(0,1fr)}}

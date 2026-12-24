@@ -1,24 +1,28 @@
 const menu = document.querySelector('.menu');
 const nav = document.getElementById('nav');
-menu.addEventListener('click', () => {
-  menu.setAttribute('aria-expanded', nav.classList.toggle('open'));
-});
+const setMenu = (open) => {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', open);
+};
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && nav.classList.contains('open')) {
-    nav.classList.remove('open');
-    menu.setAttribute('aria-expanded', 'false');
+    setMenu(false);
     menu.focus();
   }
 });
 
-// The open phone menu covers the page, so it closes when focus moves past it.
-document.querySelector('.top').addEventListener('focusout', (event) => {
-  if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
-    nav.classList.remove('open');
-    menu.setAttribute('aria-expanded', 'false');
-  }
+// The open phone menu covers the page, so it closes when focus or a tap lands
+// outside it, and when the visitor comes back to the page with the back button.
+const header = document.querySelector('.top');
+header.addEventListener('focusout', (event) => {
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
 });
+document.addEventListener('click', (event) => {
+  if (!header.contains(event.target)) setMenu(false);
+});
+addEventListener('pagehide', () => setMenu(false));
 
 const notice = document.getElementById('aviso');
 for (const button of document.querySelectorAll('.copy')) {
