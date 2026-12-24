@@ -360,11 +360,13 @@ header{position:relative;z-index:8}
   .js header:has(.bar :focus-visible){top:0}
 }
 
-/* Home hero, version 2 (inicio-2.html): sky video under a lilac veil that keeps the text readable */
+/* Home hero, version 2 (inicio-2.html): the sky video shows across the full width.
+   The even lilac tint is as light as it can be with text still at 4.5:1 on the darkest blue. */
 .sky{position:relative;isolation:isolate;background:#8fa9cf}
 .sky-v{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.sky::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(241,232,246,.9),rgba(241,232,246,.8) 42%,rgba(241,232,246,.12) 72%)}
-.sky .say p{color:var(--ink)}
+.sky::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(241,232,246,.28)}
+.sky .say p{color:var(--ink);font-weight:500}
+.sky .wing{opacity:.15}
 .sky-b{position:absolute;left:max(5vw,20px,calc((100vw - 1240px)/2 + 62px));bottom:56px;z-index:7;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--plum);box-shadow:var(--sh-s);cursor:pointer}
 .sky-b[hidden]{display:none}
 .sky-b svg{display:block;width:22px;height:22px;margin:auto;fill:#fff}
@@ -372,7 +374,8 @@ header{position:relative;z-index:8}
 .sky-b.on .pa{display:inline}
 @media(hover:hover){.sky-b:hover{background:var(--deep)}}
 @media(max-width:760px){
+  .sky{min-height:max(560px,calc(100vh - 151px));align-content:start}
+  .sky .wing{position:absolute;right:0;bottom:0;z-index:-1;width:min(76%,310px)}
   .sky-b{bottom:20px}
-  .sky::before{background:linear-gradient(rgba(241,232,246,.88),rgba(241,232,246,.82) 48%,rgba(241,232,246,.1) 78%)}
 }
 @media(forced-colors:active){.sky-b{border:1px solid ButtonText}}
