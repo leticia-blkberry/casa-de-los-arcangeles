@@ -21,7 +21,7 @@ Each page has its own title, description, canonical link, share preview (`images
 ## Pages
 
 - `index.html`, `cursos.html`, `terapias.html`, `pagos.html`, `contacto.html`: plain HTML, no build step.
-- `manejo-de-energia.html`, `reiki.html`, `radiestesia.html`, `angelologia.html`, `tarologia.html`, `numerologia.html`: one page per specialty. Prices repeat those in `cursos.html` and `terapias.html`, so update both.
+- `manejo-de-energia.html`, `reiki.html`, `radiestesia.html`, `angelologia.html`, `tarologia.html`, `numerologia.html`: one page per specialty. They show no prices and link to `cursos.html` and `terapias.html` instead. Prices are in those two, in the course cards of `index.html` and in the Mercado Pago list of `pagos.html`.
 - `css/styles.css`: design. Colors are the variables at the top.
 - `js/main.js`: mobile menu, copy buttons and the contact form, which opens WhatsApp.
 - `images/`, `fonts/`: photos and logo from the current site; Cinzel (titles, chosen to match the logo) and Figtree fonts.
