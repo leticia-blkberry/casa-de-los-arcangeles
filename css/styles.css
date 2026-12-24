@@ -1,4 +1,5 @@
 @font-face{font-family:Cinzel;src:url(../fonts/cinzel.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Cinzel;src:url(../fonts/cinzel-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Figtree;src:url(../fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 /* Stand-ins while the fonts load, sized to match them so the page does not jump:
    Arial and Times on computers and iPhones, Roboto on Android */
@@ -8,6 +9,8 @@
 @font-face{font-family:"Figtree R";src:local("Roboto Bold"),local("Roboto-Bold");font-weight:501 900;size-adjust:100.2%;ascent-override:94.8%;descent-override:24.9%;line-gap-override:0%}
 @font-face{font-family:"Cinzel A";src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif");font-weight:500;size-adjust:135.3%;ascent-override:72.1%;descent-override:27.5%;line-gap-override:0%}
 @font-face{font-family:"Cinzel R";src:local("Roboto"),local("Roboto-Regular");font-weight:500;size-adjust:123.5%;ascent-override:79.1%;descent-override:30.1%;line-gap-override:0%}
+@font-face{font-family:"Cinzel A";src:local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT"),local("Liberation Serif Bold");font-weight:501 900;size-adjust:128.9%;ascent-override:75.7%;descent-override:28.9%;line-gap-override:0%}
+@font-face{font-family:"Cinzel R";src:local("Roboto Bold"),local("Roboto-Bold");font-weight:501 900;size-adjust:121.8%;ascent-override:80.1%;descent-override:30.5%;line-gap-override:0%}
 
 :root{
   --paper:#faf6f2; --plum:#5a3778; --deep:#321c45; --lilac:#f1e8f6; --line:#d9c6e2;
@@ -20,7 +23,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Figtree,"Fi
 /* Feathers stay put while the page scrolls; a fixed layer, because iPhones ignore background-attachment */
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../images/plumas.webp) center/cover;opacity:.2;pointer-events:none}
 img{display:block;max-width:100%;height:auto}
-h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.16;letter-spacing:-.03em;margin:0 0 .5em;text-wrap:balance}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.16;letter-spacing:-.03em;margin:0 0 .5em;text-wrap:balance}
 h1{font-size:clamp(2rem,4.5vw,3.7rem)}
 h2{font-size:clamp(1.55rem,2.9vw,2.35rem)}
 h3{font-size:1.25rem}
@@ -84,6 +87,7 @@ footer{background:#6c4d87;color:#f0e5f6}
 footer a{color:inherit;display:inline-block;padding-block:4px;overflow-wrap:anywhere}
 .mapa{max-width:1240px;margin:auto;padding:8px max(5vw,20px) 24px;display:flex;flex-wrap:wrap;gap:20px clamp(40px,7vw,96px)}
 .mapa h2{font-size:1.1rem;color:#fff;margin-bottom:0}
+.mapa>div{flex:1 0 100%;border-top:1px solid #a88cc0;padding-top:24px}
 .mapa ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 24px}
 .mapa li{margin:0}
 .mapa a{text-decoration:none;padding-block:10px}
@@ -109,7 +113,7 @@ footer a{color:inherit;display:inline-block;padding-block:4px;overflow-wrap:anyw
 .skills h2{font-size:clamp(1.3rem,2vw,1.6rem)}
 .skills h2,.skills h3{color:var(--accent-soft);margin:0 0 20px}
 .skills ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(24px,4vw,56px)}
-.skills li{margin:0;border-top:1px solid #8c6da6;font:500 clamp(1.3rem,2.3vw,1.9rem)/1.25 var(--display);letter-spacing:-.03em}
+.skills li{margin:0;border-top:1px solid #8c6da6;font:700 clamp(1.3rem,2.3vw,1.9rem)/1.25 var(--display);letter-spacing:-.03em}
 .sk{flex:none;width:60px;height:60px;overflow:visible;fill:none;stroke:#fff;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 3px 5px rgba(20,5,32,.45))}
 .sk .f{fill:#fff;stroke:none}
 .sk .b{fill:var(--plum)}
@@ -457,3 +461,7 @@ header{position:relative;z-index:8}
 }
 @media(max-width:760px){.foto-izq>img{height:auto;aspect-ratio:1;object-position:85% 50%}}
 .night .price .btn.alt{--glass:rgba(255,255,255,.4);--on:var(--deep)}
+
+/* A price card on a lilac section turns pale so it still stands out */
+.lila .price{background:var(--lilac)}
+@media(max-width:360px){.menu-t h3{font-size:1rem;letter-spacing:-.04em}}
