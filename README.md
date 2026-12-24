@@ -12,7 +12,7 @@ The site is **noindex, nofollow**. Every HTML page must include:
 
 `.htaccess` sends the same rule as a header on Apache hosting. To launch publicly:
 
-1. Remove that tag from the eleven pages (keep it in `404.html` and the `hero-*.html` drafts) and the rule from `.htaccess`.
+1. Remove that tag from the eleven pages (keep it in `404.html`) and the rule from `.htaccess`.
 2. If the address changes, replace `https://leticia-blkberry.github.io/casa-de-los-arcangeles/` in every HTML file and in `sitemap.xml`, and `/casa-de-los-arcangeles/` in `404.html`.
 3. Add `Sitemap: <address>/sitemap.xml` to `robots.txt` and submit the sitemap in Google Search Console.
 
@@ -20,11 +20,21 @@ Each page has its own title, description, canonical link, share preview (`images
 
 ## Pages
 
-- `index.html`, `cursos.html`, `terapias.html`, `pagos.html`, `contacto.html`: plain HTML, no build step.
+- `index.html`, `cursos.html`, `terapias.html`, `pagos.html`, `contacto.html`: plain HTML.
 - `manejo-de-energia.html`, `reiki.html`, `radiestesia.html`, `angelologia.html`, `tarologia.html`, `numerologia.html`: one page per specialty. They show no prices and link to `cursos.html` and `terapias.html` instead. Prices are only in those two and in the Mercado Pago list of `pagos.html`.
-- `css/styles.css`: design. Colors are the variables at the top.
+- `css/styles.css` and `css/heroes.css`: design. Colors are the variables at the top of the first. For speed, both are copied into every page (`<style id="estilos">`), so edit the CSS files, never that copy, and then run the command below.
 - `js/main.js`: mobile menu, copy buttons and the contact form, which opens WhatsApp.
 - `images/`, `fonts/`: photos and logo from the current site; Cinzel (titles, chosen to match the logo) and Figtree fonts.
+
+After changing any CSS or JS file, run this so every page gets the change and browsers fetch the new version:
+
+```bash
+python3 _herramientas/actualizar.py
+```
+
+Photos have smaller copies (`-480.webp`, `-800.webp`) that phones download, listed in each `srcset`. Hero images have a phone copy (`video-*-movil.webp`). When replacing a photo, replace its copies too.
+
+When a therapy name, price or description changes, update the list in the `<head>` of `terapias.html` too.
 
 The header and footer are repeated in every page, so change them in all eleven.
 
@@ -38,7 +48,7 @@ python3 -m http.server 8000
 
 Links between pages leave out `.html` (`cursos`, and `./` for home); GitHub Pages finds the file. To preview locally, use a server that does the same, such as `npx serve`: opening the files directly breaks the links.
 
-The `?v=` after each CSS and JS file name makes browsers fetch the new version. Change it in every page whenever that file changes.
+`_archivo/portadas` holds the three old hero drafts with their styles, and `_archivo/imagenes` the photos no page uses. Archived pages expect those photos in `images`.
 
 ## Hidden game
 
