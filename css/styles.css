@@ -203,7 +203,9 @@ details>div{padding-bottom:12px}
 /* First section under every inner hero: deep purple, running up behind the wave */
 .prima{margin-top:calc(var(--ola)*-1)}
 .prima>.wrap{padding-top:calc(clamp(48px,7vw,96px) + var(--ola)*.6)}
-.prima .jump{margin:0}
+.night .price{color:var(--ink)}
+.night .kind{color:#e6d8ef}
+.night details,.night summary{border-color:#8c6da6}
 .night .menu-t li{border-color:#8c6da6}
 .night .menu-t p{color:#e6d8ef}
 .night .menu-t li>span{color:#fff}
@@ -445,3 +447,13 @@ header{position:relative;z-index:8}
   .flip{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,.75fr)}
   .flip .price{grid-column:2;grid-row:1}
 }
+
+/* Home: therapies with the photo on the left, Talge's consultation with it on the right */
+.foto-izq>img{object-position:78% 50%}
+@media(min-width:761px){
+  .foto-izq>img{order:-1;border-radius:24px 24px 24px 160px}
+  .foto-der .wrap{grid-template-columns:1fr .8fr}
+  .foto-der .portrait{order:1;border-radius:24px 24px 180px 24px}
+}
+@media(max-width:760px){.foto-izq>img{height:auto;aspect-ratio:1;object-position:85% 50%}}
+.night .price .btn.alt{--glass:rgba(255,255,255,.4);--on:var(--deep)}
