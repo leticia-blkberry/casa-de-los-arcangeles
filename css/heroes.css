@@ -1,4 +1,4 @@
-/* Proposals for the home hero. Only hero-1, hero-2 and hero-3 load this file. */
+/* The home hero (3, without the light rings) and the previews hero-1, hero-2 and hero-3 */
 .pausa{position:absolute;z-index:4;right:max(5vw,20px,calc((100vw - 1240px)/2 + 62px));bottom:20px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:0;border-radius:22px 22px 22px 4px;background:#fff;color:var(--plum);font:600 .9rem Figtree,"Figtree A","Figtree R",system-ui,sans-serif;cursor:pointer;box-shadow:var(--sh-s)}
 .pausa svg{width:18px;height:18px;fill:currentColor}
 .pausa .off,.quieto .pausa .on{display:none}.quieto .pausa .off{display:block}
