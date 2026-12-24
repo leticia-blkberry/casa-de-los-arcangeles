@@ -7,7 +7,7 @@
   --display:Cinzel,Georgia,serif;
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:112px}
+html{scroll-behavior:smooth;scroll-padding-top:146px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
 /* Feathers stay put while the page scrolls; a fixed layer, because iPhones ignore background-attachment */
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../images/plumas.webp) center/cover;opacity:.2;pointer-events:none}
@@ -352,20 +352,10 @@ footer{position:relative;z-index:1;box-shadow:0 -6px 22px rgba(20,5,32,.38)}
 /* Buttons have no outline; high-contrast modes drop fills, so they get one there */
 @media(forced-colors:active){.btn,.top .cta,.menu,.copy,.jump a,.ico{border:1px solid ButtonText}}
 
-/* Sticky header: the top bar scrolls away, the menu stays and gets shorter.
-   The margin gives back the height the logo loses, so the page never jumps.
+/* Sticky header: the top bar scrolls away, the logo and menu stay.
    Short screens (a phone on its side, 400% zoom) keep the header in place. */
 header{position:relative;z-index:5}
 @media screen and (min-height:481px){
-  .js header{position:sticky;top:-44px;overflow-anchor:none}
+  .js header{position:sticky;top:-44px}
   .js header:has(.bar :focus-visible){top:0}
-  header.small{margin-bottom:36px}
-  header.small .logo img{height:76px}
-}
-@media screen and (min-height:481px) and (max-width:760px){
-  header.small{margin-bottom:31px}
-  header.small .logo img{height:64px}
-}
-@media(prefers-reduced-motion:no-preference){
-  header.small,header.small .logo img{transition:height .25s ease-out,margin-bottom .25s ease-out}
 }
