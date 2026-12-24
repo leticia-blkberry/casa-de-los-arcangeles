@@ -1,8 +1,8 @@
-/* Two proposals for the home hero. Only hero-1 and hero-2 load this file. */
+/* Proposals for the home hero. Only hero-1, hero-2 and hero-3 load this file. */
 .pausa{position:absolute;z-index:4;right:max(5vw,20px,calc((100vw - 1240px)/2 + 62px));bottom:20px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:0;border-radius:22px 22px 22px 4px;background:#fff;color:var(--plum);font:600 .9rem Figtree,"Figtree A","Figtree R",system-ui,sans-serif;cursor:pointer;box-shadow:var(--sh-s)}
 .pausa svg{width:18px;height:18px;fill:currentColor}
 .pausa .off,.quieto .pausa .on{display:none}.quieto .pausa .off{display:block}
-.quieto :is(.aura i,.izq,.ondas i,.florece li,.angel img){animation-play-state:paused!important}
+.quieto :is(.halo path,.aura i,.izq,.ondas i,.florece li,.angel img){animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.pausa{display:none}}
 
 /* 1. Respira: the wings and the aura open and close at the pace of a calm breath */
@@ -29,6 +29,15 @@
 @keyframes respirar{0%,100%{scale:.93}42%{scale:1.05}}
 @keyframes gira{to{rotate:360deg}}
 @keyframes aletea{0%,100%{transform:rotate(-7deg)}42%{transform:rotate(3deg)}}
+
+/* 3. The same hero without wings: rings of light ripple outward instead */
+.halo{position:absolute;z-index:-1;left:71%;top:56%;width:max(104vw,1080px);aspect-ratio:1;transform:translate(-50%,-50%);overflow:visible}
+.halo path{fill:none;stroke:#fff;stroke-width:2.6;opacity:calc(.95 - var(--n)*.085);animation:onda 11s ease-in-out calc(var(--n)*.28s) infinite}
+.sola .aura{left:71%;top:56%}
+.sola .aura i:nth-child(3){--w:max(40vw,450px);background:#f6c4b2a6}
+.sola .aura i:nth-child(4){--w:max(35vw,390px)}
+.sola .angel img{height:min(94%,700px,62vw)}
+@keyframes onda{0%,100%{scale:.95}42%{scale:1.05}}
 
 /* 2. Florece: six petals, one for each specialty, open like a halo around the title */
 .florece{position:relative;isolation:isolate;overflow:clip;color:#fff;background:radial-gradient(60% 75% at 50% 88%,#79559c 0,#6c468f 36%,#5a3778 66%,#432459 100%)}
@@ -80,7 +89,9 @@
   .angel img{height:92%}
 
   .alas{width:min(132vw,720px);bottom:18%}
-  .aura{left:50%;top:72%}
+  .aura,.sola .aura,.halo{left:50%;top:72%}
+  .halo{width:200vw}
+  .sola .angel img{height:94%}
   .respira .pausa{left:16px;bottom:14px;padding:8px 13px}
   .respira .pausa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
