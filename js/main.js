@@ -171,3 +171,34 @@ document.addEventListener('keydown', (event) => {
 const byLink = () => { if (location.hash === '#siete-plumas') openGame(); };
 addEventListener('hashchange', byLink);
 byLink();
+
+// While the footer is on screen, a feather appears in its corner at random moments, stays 7 seconds and leaves.
+// It waits if someone is pointing at it or has reached it with the keyboard.
+const footer = document.querySelector('footer');
+if (footer) {
+  const visit = document.createElement('a');
+  visit.className = 'pluma-sola pluma-visita';
+  visit.href = '#siete-plumas';
+  visit.setAttribute('aria-label', 'Abrir el juego Las Siete Plumas');
+  visit.innerHTML = '<svg viewBox="0 0 100 260" aria-hidden="true"><path d="M54 3C80 22 97 70 93 116L74 128L91 130C89 152 85 168 78 182L62 188L73 193C66 206 58 214 50 218C41 214 32 205 26 192L36 184L22 182C12 160 6 134 8 106L27 104L9 94C12 56 28 18 54 3Z"/><path class="n" d="M53 22C49 90 49 160 50 258M51 66L74 40M50 94L84 64M50 122L82 96M50 150L78 146M50 178L70 166M51 72L32 50M50 100L20 78M50 128L20 118M50 156L22 142M50 184L32 170"/></svg>';
+  footer.append(visit);
+  let timer;
+  const later = (action, seconds) => {
+    clearTimeout(timer);
+    timer = setTimeout(action, seconds * 1000);
+  };
+  const leave = () => {
+    if (visit.matches(':hover, :focus')) return later(leave, 1);
+    visit.classList.remove('aqui');
+    later(arrive, 10 + Math.random() * 20);
+  };
+  const arrive = () => {
+    visit.classList.add('aqui');
+    later(leave, 7.8); // 7 seconds once it has faded in
+  };
+  new IntersectionObserver(([{ isIntersecting }]) => {
+    if (visit.matches('.aqui')) return;
+    if (isIntersecting) later(arrive, 2 + Math.random() * 6);
+    else clearTimeout(timer);
+  }).observe(footer);
+}

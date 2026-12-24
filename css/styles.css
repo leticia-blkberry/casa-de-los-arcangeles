@@ -505,16 +505,15 @@ header{position:relative;z-index:8}
 .secreto img{transform-origin:40% 90%;transition:rotate .5s cubic-bezier(.3,1.6,.5,1)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.secreto:hover img{rotate:-5deg}}
 /* Other ways into the game */
-.invita{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.mini{width:100%;max-width:440px;margin:auto}
-.mini path{fill:#f6ecfb;stroke:var(--plum);stroke-width:4;stroke-linejoin:round}
-.mini .n{fill:none;stroke-width:2.5;opacity:.7}
-.mini circle{fill:var(--plum)}
-.invita .btn{margin-top:14px}
-@media(max-width:760px){.invita{grid-template-columns:minmax(0,1fr)}.mini{max-width:300px}}
 .pluma-sola{display:grid;place-items:center;width:56px;height:72px;margin:calc(clamp(48px,7vw,96px)*-.55) auto clamp(28px,4vw,48px);border-radius:24px}
 .pluma-sola svg{height:60px;width:auto;overflow:visible;transform-origin:50% 100%;transition:rotate .5s cubic-bezier(.3,1.6,.5,1)}
 .pluma-sola path{fill:#6c4d87;stroke:var(--accent);stroke-width:5}
 .pluma-sola .n{fill:none;stroke-width:3.5}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.pluma-sola:hover svg{rotate:-12deg}}
-html:not(.js) :is(section:has(.invita),.pluma-sola){display:none}
+html:not(.js) .pluma-sola{display:none}
+/* A feather that visits the footer corner now and then */
+.pluma-visita{position:absolute;right:max(2vw,8px);bottom:12px;margin:0;opacity:0;visibility:hidden;transition:opacity .8s,translate .8s,visibility 0s .8s}
+.pluma-visita.aqui{opacity:1;visibility:visible;transition:opacity .8s,translate .8s}
+.pluma-visita path{fill:var(--plum)}
+@media(prefers-reduced-motion:no-preference){.pluma-visita:not(.aqui){translate:0 -26px}}
+@media(min-width:600px) and (max-width:1340px){.legal{padding-right:calc(max(2vw,8px) + 66px)}}
