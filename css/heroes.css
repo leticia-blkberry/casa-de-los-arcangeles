@@ -10,7 +10,7 @@
 
 /* 1. Respira: the wings and the aura open and close at the pace of a calm breath */
 /* Low enough that the white icon is always on the purple wave */
-.respira .pausa{right:clamp(4px,2.4vw,44px);bottom:max(0px,calc(clamp(56px,8vw,120px)*.28 - 22px))}
+.respira .pausa{right:clamp(4px,2.4vw,44px);bottom:calc(clamp(56px,8vw,120px) + 4px);color:var(--plum)}
 .respira{position:relative;isolation:isolate;overflow:clip;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;min-height:max(620px,min(860px,calc(100vh - 44px)));background:linear-gradient(115deg,#f6eff9 0,#e9daf4 48%,#cfb3e6 100%);color:var(--ink)}
 .js .respira{padding-top:var(--head)}
 .dice{position:relative;z-index:3;padding:32px 0 clamp(90px,10vw,150px) max(5vw,20px,calc((100vw - 1240px)/2 + 62px))}
@@ -96,7 +96,7 @@
   .aura,.sola .aura,.halo{left:50%;top:72%}
   .halo{width:200vw}
   .sola .angel img{height:94%}
-  .respira .pausa{right:4px}
+  .respira .pausa{right:4px;bottom:86px}
   .ola{height:88px}
 }
 @media(max-width:350px){.florece ul{grid-template-columns:1fr 1fr}.florece li:nth-child(n){--a:0deg;translate:none}}
@@ -130,9 +130,24 @@
 /* Even lines: no lone last word, and the same breaks before and after the fonts load */
 .cine-t p{text-wrap:balance}
 
-/* 404 page: no hero, so its section clears the header itself */
-.js .perdida{padding-top:var(--head,170px)}
+/* 404 page: the zero is made of the rings of light from the home hero */
+.perdida .cine-t{display:grid;gap:12px clamp(24px,4vw,64px);align-items:center}
+.num404{display:flex;align-items:center;justify-content:center;font:700 clamp(7rem,15vw,14rem)/1 Cinzel,"Cinzel A","Cinzel R",serif;color:#fff;text-shadow:0 6px 24px rgba(50,24,70,.35)}
+.num404 b{font-weight:inherit}
+.num404 svg{width:1.3em;height:1.3em;margin-inline:-.16em;overflow:visible}
+.num404 circle{fill:var(--accent);opacity:.32}
+.num404 path{fill:none;stroke:#fff;stroke-width:14;opacity:calc(1 - var(--n)*.2);animation:onda 11s ease-in-out calc(var(--n)*.28s) infinite}
+#buscar{margin-bottom:1.1em}
+.night .cards h3{color:var(--deep)}
+@media(min-width:641px) and (max-width:1000px){#buscar+.cards{grid-template-columns:repeat(3,1fr);gap:20px}}
+@media(min-width:941px){.perdida .cine-t{grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:940px){.num404{order:-1;justify-content:start;font-size:clamp(5.5rem,27vw,9rem);margin-left:-.04em}}
+@media(prefers-reduced-motion:reduce){.num404 path{animation:none}}
 /* The pendulum hangs on the right: keep it in view when the sides are cropped */
 @media(min-width:761px){.cine video[poster*=radiestesia]{object-position:86% 50%}}
 /* Phones: leave room under the button for the group in the video */
 @media(max-width:760px){.cine:has(video[poster*=contacto]) .cine-t{padding-bottom:calc(var(--ola) + 140px)}}
+/* Contacto has no footer: its last section reaches the bottom of any screen */
+body:not(:has(>footer)){display:flex;flex-direction:column;min-height:100vh}
+body:not(:has(>footer)) main{flex:1;display:flex;flex-direction:column}
+body:not(:has(>footer)) main>:last-child{flex:1}
