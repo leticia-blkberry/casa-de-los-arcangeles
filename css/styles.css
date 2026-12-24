@@ -79,11 +79,13 @@ form{margin:0}
 .sub:has([aria-current]) summary{color:var(--accent-soft);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:7px}
 .sub ul{list-style:none;margin:0;padding:0}
 .sub li{margin:0}
-.top nav .sub a{display:block}
+.sub ul{background:var(--accent);border-radius:4px 24px 24px 24px}
+.top nav .sub a{display:block;color:var(--deep)}
+.top nav .sub a:hover{background:var(--accent-soft)}
+.top nav .sub a[aria-current]{color:var(--deep);font-weight:600;text-decoration-color:var(--plum)}
 @media(min-width:941px){
-  .sub ul{position:absolute;z-index:1;top:calc(100% + 10px);left:0;min-width:230px;padding:10px 0;background:var(--plum);border-radius:4px 24px 24px 24px;box-shadow:0 14px 28px rgba(20,5,32,.23)}
+  .sub ul{position:absolute;z-index:1;top:calc(100% + 10px);left:0;min-width:230px;padding:10px 0;box-shadow:0 14px 28px rgba(20,5,32,.23)}
   .top nav .sub a{padding:11px 22px}
-  .top nav .sub a:hover{background:#6c4d87}
 }
 .menu{display:none;min-height:44px;padding:10px 20px;background:var(--accent);border:0;border-radius:22px 22px 22px 4px;color:var(--deep);font:600 1rem Figtree,"Figtree A","Figtree R",system-ui,sans-serif}
 /* The header is #5a3778 at 88% over a light page; this is that color, solid */
@@ -315,8 +317,8 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2p
   .top nav a:not(.cta)+.cta{margin-top:20px}
   .sub{border-bottom:1px solid #a88cc0}
   .sub summary{padding:14px 4px}
-  .sub ul{padding:0 0 10px 14px}
-  .top nav .sub a{border:0;padding:11px 14px;border-left:2px solid var(--accent)}
+  .sub ul{margin-bottom:16px;padding:8px 0}
+  .top nav .sub a{border:0;padding:11px 20px}
 }
 @media(max-width:760px){
   body{font-size:16px}
