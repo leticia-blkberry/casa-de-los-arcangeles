@@ -61,6 +61,12 @@ footer{background:var(--plum);color:#f0e5f6;border-top:1px solid #8c6da6}
 .foot .social{margin:0;gap:12px}
 .foot .ico{display:inline-flex;width:44px;height:44px;padding:0;background:var(--accent)}
 .foot .ico svg{width:21px;height:21px;fill:var(--deep)}
+.reach{display:grid;gap:8px;justify-items:start}
+.foot .reach :is(a,p){display:inline-flex;align-items:center;gap:12px;padding:0;margin:0}
+.foot .reach .ico{flex:none;width:36px;height:36px;transition:background-color .25s}
+.foot .reach svg{width:18px;height:18px}
+.reach a>span:last-child{text-decoration:underline;text-underline-offset:3px}
+.foot .reach a{text-decoration:none}
 footer a{color:inherit;display:inline-block;padding-block:4px;overflow-wrap:anywhere}
 .legal{max-width:1240px;margin:auto;padding:0 max(5vw,20px) 32px;font-size:.9rem}
 
@@ -220,6 +226,8 @@ footer{position:relative;z-index:1;box-shadow:0 -6px 22px rgba(20,5,32,.38)}
   .talge .btn.alt{--glass:rgba(255,255,255,.4);--on:var(--deep)}
   .bar .ico{--glass:rgba(90,55,120,.78)}
   .foot a.ico:hover svg{fill:#fff}
+  .reach a:hover .ico{background:rgba(255,255,255,.2)}
+  .reach a:hover .ico svg{fill:#fff}
 }
 :root :focus-visible:not(#_):not(#_){box-shadow:0 0 0 2px #fff,0 0 0 8px #fff}
 
@@ -311,6 +319,19 @@ footer{position:relative;z-index:1;box-shadow:0 -6px 22px rgba(20,5,32,.38)}
 @keyframes deal{from{transform:rotate(16deg)}}
 @keyframes twinkle{from{transform:scale(0) rotate(-90deg)}60%{transform:scale(1.25) rotate(8deg)}}
 @keyframes pop{from{transform:scale(0);opacity:0}}
+
+/* Photos lift in and catch the light; js/main.js adds these classes */
+@media(prefers-reduced-motion:no-preference){
+  .lift{opacity:0}
+  .lifted{animation:lift .75s cubic-bezier(.2,.7,.2,1)}
+  .sheen{animation:sheen 1.3s ease-out .7s backwards}
+}
+.glint{position:absolute;z-index:2;overflow:hidden;pointer-events:none;background:linear-gradient(112deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%) 100% 0/300% 100% no-repeat;animation:glint .95s ease-out forwards}
+.sheen{transform:translateX(1500px)}
+@keyframes lift{from{opacity:0;transform:translateY(22px) scale(.975)}}
+@keyframes glint{to{background-position:0 0}}
+@keyframes sheen{from{transform:translateX(-900px)}}
+@media print{.lift{opacity:1!important}}
 
 /* Titles rise in word by word; js/main.js marks every h2 and h3 */
 @media(prefers-reduced-motion:no-preference){

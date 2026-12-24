@@ -78,4 +78,48 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
     }
   }, { threshold: 0.35 });
   for (const list of document.querySelectorAll('.skills ul')) icons.observe(list);
+
+  // Photos lift into place once, then a streak of light crosses them, like the
+  // buttons on hover. An img cannot hold an overlay, so the streak is a
+  // temporary element laid over it.
+  const glint = (img) => {
+    const box = img.getBoundingClientRect();
+    const streak = document.createElement('span');
+    streak.className = 'glint';
+    streak.setAttribute('aria-hidden', 'true');
+    Object.assign(streak.style, {
+      left: `${box.left + scrollX}px`,
+      top: `${box.top + scrollY}px`,
+      width: `${box.width}px`,
+      height: `${box.height}px`,
+      borderRadius: getComputedStyle(img.closest('.portrait') ?? img).borderRadius,
+    });
+    streak.addEventListener('animationend', () => streak.remove());
+    document.body.append(streak);
+  };
+  const photos = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      photos.unobserve(target);
+      const show = () => {
+        target.classList.replace('lift', 'lifted');
+        target.addEventListener('animationend', () => {
+          target.classList.remove('lifted');
+          glint(target);
+        }, { once: true });
+      };
+      if (target.complete) show();
+      else for (const type of ['load', 'error']) target.addEventListener(type, show, { once: true });
+    }
+  }, { rootMargin: '99999px 0px -8% 0px' });
+  for (const img of document.querySelectorAll('main img')) {
+    img.classList.add('lift');
+    photos.observe(img);
+  }
+  for (const card of document.querySelectorAll('.cards a')) {
+    card.addEventListener('pointerenter', (event) => {
+      const img = card.querySelector('img');
+      if (event.pointerType === 'mouse' && !img.matches('.lift, .lifted')) glint(img);
+    });
+  }
 }
