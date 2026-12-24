@@ -68,7 +68,7 @@ form{margin:0}
 .top nav a{white-space:nowrap}
 .menu{display:none;min-height:44px;padding:10px 20px;background:var(--accent);border:0;border-radius:22px 22px 22px 4px;color:var(--deep);font:600 1rem Figtree,"Figtree A","Figtree R",system-ui,sans-serif}
 /* The header is #5a3778 at 88% over a light page; this is that color, solid */
-footer{background:#6c4d87;color:#f0e5f6;border-top:1px solid #8c6da6}
+footer{background:#6c4d87;color:#f0e5f6}
 .foot{max-width:1240px;margin:auto;padding:56px max(5vw,20px) 24px;display:grid;grid-template-columns:1fr 1fr 1.4fr 1fr;gap:32px}
 .foot img{width:150px}
 .foot h2{font-size:1.1rem;color:#fff}
@@ -219,6 +219,9 @@ input,select,textarea{width:100%;min-height:48px;padding:11px 14px;margin-bottom
 /* Lilac cards: darker small text and rules, so both stay readable */
 :is(.price,.acc,.where,.lila) :is(dt,.clabe span,p,li>p:last-child){color:var(--ink)}
 :is(.price,.where,.lila) :is(dl div,summary){border-color:#ab8ac4}
+.where dl div{position:relative;padding-left:56px;min-height:64px}
+.where .ico{position:absolute;left:0;top:.75em;width:40px;height:40px;background:var(--plum)}
+.where .ico svg{width:20px;height:20px;fill:#fff}
 .where dl{margin:0}.where dl div:last-child{border:0}
 
 /* Soft shadows; darker on purple so they still show */
@@ -235,10 +238,13 @@ main img,.price,.acc li,.portrait{box-shadow:var(--sh)}
 .cards h3,.cards p,.cards b{padding-inline:22px}
 .cards p{margin-bottom:.2em}
 .cards b{display:block}
-/* A colored last section runs on behind the footer's rounded corners */
-main:has(>:is(.night,.talge,.lila):last-child)+footer{margin-top:-3em}
-main>:is(.night,.talge,.lila):last-child{padding-bottom:3em}
-footer{position:relative;z-index:1;border-radius:3em 3em 0 0;box-shadow:0 -6px 22px rgba(20,5,32,.38)}
+/* The footer opens with the hero's wave. It lies over the end of the last section,
+   which gets that much extra room so its color runs on behind the curve. */
+:root{--ola:clamp(56px,8vw,120px)}
+main>:is(.night,.talge,.lila,.tint):last-child{padding-bottom:var(--ola)}
+main>.wrap:last-child{margin-bottom:var(--ola)}
+footer{position:relative;z-index:1}
+footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:var(--ola);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%236c4d87' d='M0 74C190 8 392 20 610 66S1030 128 1218 74C1310 48 1382 40 1440 52V120H0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 -4px 9px rgba(20,5,32,.3));clip-path:inset(-40px 0 1px);pointer-events:none}
 
 /* Glass hover: clear tint, lit edge, a sweep of light */
 :is(.btn,.top .cta,.menu,.copy,.jump a,a.ico,.tel .ico):not(#_){--shine:.55;background-image:linear-gradient(112deg,transparent 40%,rgba(255,255,255,var(--shine)) 50%,transparent 60%);background-size:300% 100%;background-position:100% 0;background-repeat:no-repeat;background-origin:border-box;transition:background-color .25s,box-shadow .25s,transform .25s}
