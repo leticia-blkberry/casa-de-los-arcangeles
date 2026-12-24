@@ -124,7 +124,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
       else for (const type of ['load', 'error']) target.addEventListener(type, show, { once: true });
     }
   }, { rootMargin: '99999px 0px -8% 0px' });
-  for (const img of document.querySelectorAll('main img')) {
+  for (const img of document.querySelectorAll('main img:not(.angel img, .petalo img)')) {
     img.classList.add('lift');
     photos.observe(img);
   }

@@ -1,12 +1,16 @@
 /* The home hero (3, without the light rings) and the previews hero-1, hero-2 and hero-3 */
-.pausa{position:absolute;z-index:4;right:max(5vw,20px,calc((100vw - 1240px)/2 + 62px));bottom:20px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:0;border-radius:22px 22px 22px 4px;background:#fff;color:var(--plum);font:600 .9rem Figtree,"Figtree A","Figtree R",system-ui,sans-serif;cursor:pointer;box-shadow:var(--sh-s)}
-.pausa svg{width:18px;height:18px;fill:currentColor}
+/* Icon only: the label stays for screen readers, and the area to tap is 44px */
+.pausa{position:absolute;z-index:4;right:max(5vw,20px,calc((100vw - 1240px)/2 + 62px));bottom:20px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer}
+.pausa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pausa svg{width:24px;height:24px;fill:currentColor;transition:scale .2s}
+.pausa:hover svg{scale:1.2}
 .pausa .off,.quieto .pausa .on{display:none}.quieto .pausa .off{display:block}
 .quieto :is(.halo path,.aura i,.izq,.ondas i,.florece li,.angel img){animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.pausa{display:none}}
 
 /* 1. Respira: the wings and the aura open and close at the pace of a calm breath */
-.respira .pausa{right:auto;left:max(5vw,20px,calc((100vw - 1240px)/2 + 62px))}
+/* Low enough that the white icon is always on the purple wave */
+.respira .pausa{right:auto;left:calc(max(5vw,20px,calc((100vw - 1240px)/2 + 62px)) - 10px);bottom:max(0px,calc(clamp(56px,8vw,120px)*.28 - 22px))}
 .respira{position:relative;isolation:isolate;overflow:clip;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;min-height:max(620px,min(860px,calc(100vh - 44px)));background:linear-gradient(115deg,#f6eff9 0,#e9daf4 48%,#cfb3e6 100%);color:var(--ink)}
 .js .respira{padding-top:var(--head)}
 .dice{position:relative;z-index:3;padding:32px 0 clamp(90px,10vw,150px) max(5vw,20px,calc((100vw - 1240px)/2 + 62px))}
@@ -66,7 +70,7 @@
 }
 @keyframes abre{from{opacity:0;transform:rotate(0deg) translateY(calc(var(--r)*-.05)) scale(.5)}}
 @media(max-width:1000px){
-  .florece .pausa{position:relative;right:auto;bottom:auto;display:flex;margin:28px auto 0}
+  .florece .pausa{position:relative;right:auto;bottom:auto;margin:28px auto 0}
   .flor{--r:auto;width:auto;height:auto;padding:24px 20px 0}
   .centro{position:static;transform:none;width:auto}
   .centro h1{font-size:min(7.6vw,3.2rem)}
@@ -92,8 +96,7 @@
   .aura,.sola .aura,.halo{left:50%;top:72%}
   .halo{width:200vw}
   .sola .angel img{height:94%}
-  .respira .pausa{left:16px;bottom:14px;padding:8px 13px}
-  .respira .pausa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .respira .pausa{left:14px}
 }
 @media(max-width:350px){.florece ul{grid-template-columns:1fr 1fr}.florece li:nth-child(n){--a:0deg;translate:none}}
 @media(forced-colors:active){.pausa,.florece b{border:1px solid ButtonText}}
