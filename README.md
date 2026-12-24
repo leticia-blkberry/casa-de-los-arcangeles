@@ -29,3 +29,5 @@ python3 -m http.server 8000
 ```
 
 `inicio-2.html` is version 2 of the home page: the same content with a sky video behind the hero (https://www.pexels.com/video/view-of-blue-sky-6601415/, Pexels license). Copy any home page text change to both files.
+
+Links between pages leave out `.html` (`cursos`, and `./` for home); GitHub Pages finds the file. To preview locally, use a server that does the same, such as `npx serve`: opening the files directly breaks the links.
