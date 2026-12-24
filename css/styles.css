@@ -158,14 +158,6 @@ footer a{color:inherit;display:inline-block;padding-block:4px;overflow-wrap:anyw
 /* The top bar icons stay small, but a tap just outside them still counts */
 .social .ico{position:relative}
 .social .ico::after{content:"";position:absolute;inset:-6px -3px}
-/* Inner pages open like the home page: lilac, with the logo's wing */
-.intro{background:var(--lilac);color:var(--ink)}
-.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(24px,3vw,40px)}
-.intro p{font-size:1.15rem;color:var(--soft);margin:0}
-.wing.mini{width:clamp(250px,30vw,390px);padding:0;align-self:center;overflow:visible}
-.intro .sk{stroke:var(--plum);filter:none}
-.intro .sk :is(.f,text){fill:var(--plum)}
-.intro .sk .b{fill:var(--lilac)}
 .spec-top{display:flex;align-items:center;gap:clamp(20px,3.500vw,48px)}
 .spec-top .sk{width:clamp(76px,10vw,128px);height:clamp(76px,10vw,128px)}
 .spec-top h1{margin-bottom:.25em;font-size:clamp(1.8rem,3.6vw,2.8rem)}
@@ -283,8 +275,6 @@ footer{position:relative;z-index:1;border-radius:3em 3em 0 0;box-shadow:0 -6px 2
   .top nav .cta{margin:8px 0 6px;text-align:center}
   .circle img{aspect-ratio:4/3;height:auto;border-top-right-radius:0}
   .spec-top{align-items:flex-start}
-  .intro .wrap{grid-template-columns:minmax(0,1fr)}
-  .wing.mini{width:min(68vw,280px);justify-self:center;padding:0}
   .spec img{aspect-ratio:4/3}
   .story{padding:36px 20px 8px}
   .skills{padding:28px 20px 48px}
