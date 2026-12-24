@@ -32,9 +32,24 @@ html:has(.juego[open]){overflow:hidden}
 .p7:focus-visible .cuerpo{stroke:#fff;stroke-width:5}
 .p7:focus-visible b{background:#fff;color:#432459;outline:3px solid #432459}
 
-.cuenco{position:absolute;left:50%;bottom:0;width:calc(var(--R)*.5);aspect-ratio:1;margin-left:calc(var(--R)*-.25);display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 50% 30%,#f6ecfb,var(--accent) 62%,#b795d2);color:var(--deep);pointer-events:none}
+.cuenco{position:absolute;left:50%;bottom:0;width:calc(var(--R)*.54);aspect-ratio:1;margin-left:calc(var(--R)*-.27);display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 50% 30%,#f6ecfb,var(--accent) 62%,#b795d2);color:var(--deep);pointer-events:none}
 .cuenco p{position:relative;display:grid;line-height:1.05;font-size:clamp(.72rem,2.3vw,1rem)}
 .cuenco .ronda{font:700 2.1em/1 var(--display)}
+.cuenco>p{grid-area:1/1;transition:opacity .2s}
+.cuenco .nombre{opacity:0;font:700 max(12px,calc(var(--R)*.088))/1 var(--display);letter-spacing:-.03em}
+.nombra .nombre{opacity:1}.nombra .cuenta{opacity:0}
+/* One breath between rounds: the bowl grows and rests */
+.cuenco{transition:scale 1s ease-in-out}
+[data-estado=inhala] .cuenco{scale:1.3;transition-duration:3s}
+[data-estado=exhala] .cuenco{scale:.92;transition-duration:4s}
+:is([data-estado=inhala],[data-estado=exhala]) .ronda{font-size:max(12px,calc(var(--R)*.092))}
+:is([data-estado=inhala],[data-estado=exhala]) .ronda-texto{display:none}
+/* The card at the end */
+.tarjeta{width:min(100%,46vh,450px);height:auto;border-radius:28px 28px 28px 4px;box-shadow:0 10px 32px rgba(20,5,32,.35)}
+.juego[open] .tarjeta{animation:entra .8s ease-out}
+[data-estado=tarjeta] .juego-aviso{min-height:0}
+[data-estado=tarjeta] .acts{max-width:560px;margin-inline:auto}
+@media(max-width:480px){[data-estado=tarjeta] .acts{display:grid;grid-template-columns:1fr 1fr}.juego[data-estado=tarjeta] .btn{min-width:0;width:100%;padding-inline:12px}}
 .cuenco i{position:absolute;inset:0;border:2px solid #fff;border-radius:58% 42% 47% 53%/46% 55% 45% 54%;opacity:0}
 .cuenco i:nth-child(2){rotate:70deg}.cuenco i:nth-child(3){rotate:150deg}
 [data-estado=repite] .cuenco i,[data-estado=gana] .cuenco i{animation:vibra 3.6s ease-out infinite}
@@ -46,7 +61,8 @@ html:has(.juego[open]){overflow:hidden}
   @keyframes abre{from{opacity:0;transform:rotate(0) translateY(calc(var(--R)*-.12))}}
 }
 @media(prefers-reduced-motion:reduce){
-  .juego[open],.cuenco i{animation:none!important}
+  .juego[open],.juego[open] .tarjeta,.cuenco i{animation:none!important}
+  .juego .cuenco{scale:1;transition:none}
   .p7 svg,.cuerpo{transition:none}
   .p7.brilla svg,.p7:hover svg{scale:1}
 }
@@ -57,6 +73,8 @@ html:has(.juego[open]){overflow:hidden}
 /* Phones on their side: the fan next to the words */
 @media(max-height:560px) and (min-width:560px){
   .juego-caja{--R:min(25vw,68vh);grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:28px;padding:16px 24px}
-  .abanico{grid-row:1/3}
+  .abanico,.tarjeta{grid-row:1/3}
+  .tarjeta{width:min(42vw,68vh)}
+  [data-estado=tarjeta] .juego-pie{grid-row:1/3;align-self:center}
   .juego-texto{align-self:end}.juego-pie{align-self:start}
 }
