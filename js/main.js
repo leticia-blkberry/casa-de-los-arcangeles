@@ -151,7 +151,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
 
 // A small secret: the footer logo, typing "angel" or any link to #siete-plumas opens a game.
 // Its files load only then.
-const openGame = () => import('./juego.js?v=4').then((game) => game.open()).catch(() => {});
+const openGame = () => import('./juego.js?v=5').then((game) => game.open()).catch(() => {});
 const seal = document.querySelector('.foot > img');
 if (seal && 'showModal' in HTMLDialogElement.prototype) {
   const secret = document.createElement('button');

@@ -67,6 +67,7 @@ let audio;
 let sound = true;
 let melody = [];
 let step = 0;
+let misses = 0; // in this round; from the second on, the next feather is lit
 let run = 0; // each new playback cancels the one before
 
 const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
@@ -117,10 +118,21 @@ const showRound = (big, small) => {
   $('.ronda-texto').textContent = small;
 };
 
+const hint = () => {
+  const next = misses > 1 && dialog.dataset.estado === 'repite' ? melody[step] : -1;
+  feathers.forEach((feather, note) => feather.classList.toggle('pista', note === next));
+  if (next < 0) return;
+  const name = document.createElement('span');
+  name.className = 'sr';
+  name.textContent = ` ${FEATHERS[next][0]}.`;
+  status.replaceChildren('Tu turno: sigue la pluma iluminada.', name);
+};
+
 const listen = async (intro) => {
   const id = ++run;
   mood('escucha');
   step = 0;
+  hint();
   main.textContent = 'Escuchar otra vez';
   fan.setAttribute('aria-busy', 'true');
   showRound(melody.length, `de ${ROUNDS}`);
@@ -141,12 +153,14 @@ const listen = async (intro) => {
   fan.removeAttribute('aria-busy');
   mood('repite');
   status.textContent = melody.length === 1 ? 'Tu turno: toca esa pluma.' : `Tu turno: repite las ${melody.length} notas.`;
+  hint();
 };
 
 const grow = () => {
   let next;
   do next = Math.floor(Math.random() * ROUNDS); while (next === melody.at(-1));
   melody.push(next);
+  misses = 0;
 };
 
 // One calm breath between rounds. "Continuar" skips it.
@@ -182,11 +196,11 @@ const chooseNote = () => {
 
 let shared; // what the share button sends
 const drawCard = async (note) => {
-  const [name, , hue] = FEATHERS[note];
+  const [name] = FEATHERS[note];
   const [title, ...lines] = MESSAGES[note];
   const [logo, plumage] = await Promise.all([
     picture('images/logo-blanco.png'),
-    picture('images/plumas-moradas.webp'),
+    picture('images/plumas.webp'),
     document.fonts.load('700 80px Cinzel'),
     document.fonts.load('500 40px Figtree'),
   ]);
@@ -194,17 +208,17 @@ const drawCard = async (note) => {
   canvas.width = 1080;
   canvas.height = 1350;
   const pen = canvas.getContext('2d');
-  const light = pen.createRadialGradient(540, 620, 40, 540, 620, 860);
-  light.addColorStop(0, '#7a559d');
-  light.addColorStop(0.6, '#5a3778');
-  light.addColorStop(1, '#432459');
-  pen.fillStyle = light;
+  pen.fillStyle = '#d9c2ec';
   pen.fillRect(0, 0, 1080, 1350);
   if (plumage) {
-    pen.globalAlpha = 0.16;
+    pen.globalAlpha = 0.22;
     const width = 1350 * plumage.width / plumage.height;
     pen.drawImage(plumage, (1080 - width) / 2, 0, width, 1350);
     pen.globalAlpha = 1;
+    // Keep the texture but only in lilac, without the photo's warm tint
+    pen.globalCompositeOperation = 'color';
+    pen.fillRect(0, 0, 1080, 1350);
+    pen.globalCompositeOperation = 'source-over';
   }
   const [body, veins] = ['.cuerpo', '.nervio'].map((part) => new Path2D($(part).getAttribute('d')));
   FEATHERS.forEach(([, , color], i) => {
@@ -213,36 +227,50 @@ const drawCard = async (note) => {
     pen.rotate((i - 3) * 25 * Math.PI / 180);
     pen.scale(1.42, 1.42);
     pen.translate(-50, -345);
-    pen.globalAlpha = i === note ? 1 : 0.38;
-    pen.shadowColor = color;
-    pen.shadowBlur = i === note ? 70 : 0;
-    pen.fillStyle = color;
+    const mine = i === note;
+    pen.shadowColor = '#fff';
+    pen.shadowBlur = mine ? 90 : 0;
+    pen.fillStyle = mine ? color : '#eadcf5';
     pen.fill(body);
+    if (mine) pen.fill(body);
     pen.shadowBlur = 0;
-    pen.strokeStyle = '#5a3778';
+    pen.strokeStyle = mine ? '#5a3778' : '#a88cc0';
+    pen.lineWidth = mine ? 3 : 1.6;
+    pen.lineCap = pen.lineJoin = 'round';
+    pen.stroke(body);
     pen.lineWidth = 1.6;
-    pen.lineCap = 'round';
     pen.stroke(veins);
     pen.restore();
   });
-  pen.fillStyle = hue;
+  pen.fillStyle = '#5a3778';
   pen.beginPath();
   pen.arc(540, 610, 84, 0, 7);
   pen.fill();
   pen.textAlign = 'center';
-  pen.fillStyle = '#2a1535';
+  pen.fillStyle = '#fff';
   pen.font = '700 92px Cinzel, serif';
   pen.fillText(note + 1, 540, 642);
-  pen.fillStyle = hue;
-  pen.font = '500 44px Figtree, sans-serif';
+  pen.fillStyle = '#5a3778';
+  pen.font = '600 44px Figtree, sans-serif';
   pen.fillText(`Arcángel ${name}`, 540, 780);
-  pen.fillStyle = '#fff';
+  pen.fillStyle = '#2a1535';
   pen.font = '700 80px Cinzel, serif';
   pen.font = `700 ${Math.min(80, Math.floor(80 * 920 / pen.measureText(title).width))}px Cinzel, serif`;
   pen.fillText(title, 540, 874);
   pen.font = '500 46px Figtree, sans-serif';
   lines.forEach((line, i) => pen.fillText(line, 540, 954 + i * 60));
-  if (logo) pen.drawImage(logo, 540 - 95, 1080, 190, 190 * logo.height / logo.width);
+  if (logo) {
+    // The logo file is white: paint it purple on its own layer first
+    const seal = document.createElement('canvas');
+    seal.width = logo.width;
+    seal.height = logo.height;
+    const ink = seal.getContext('2d');
+    ink.drawImage(logo, 0, 0);
+    ink.globalCompositeOperation = 'source-in';
+    ink.fillStyle = '#5a3778';
+    ink.fillRect(0, 0, seal.width, seal.height);
+    pen.drawImage(seal, 540 - 95, 1080, 190, 190 * logo.height / logo.width);
+  }
   const blob = await new Promise((resolve) => { canvas.toBlob(resolve, 'image/jpeg', 0.92); });
   URL.revokeObjectURL(card.src);
   save.href = card.src = URL.createObjectURL(blob);
@@ -323,14 +351,20 @@ const touch = async (note) => {
   if (state !== 'repite') return;
   const id = run;
   if (note !== melody[step]) {
+    misses++;
     mood('pausa');
-    status.textContent = 'Respira. Vamos a escucharla otra vez.';
+    hint();
+    status.textContent = misses > 1 ? 'Respira. Ahora una luz te va a guiar.' : 'Respira. Vamos a escucharla otra vez.';
     await wait(1700);
     if (id === run) listen('Escucha…');
     return;
   }
-  if (++step < melody.length) return;
+  if (++step < melody.length) {
+    hint();
+    return;
+  }
   mood('fin');
+  hint();
   feathers[melody.length - 1].classList.add('despierta');
   if (melody.length === ROUNDS) {
     await wait(700);
@@ -349,6 +383,7 @@ const reset = () => {
   run++;
   melody = [];
   mood('libre');
+  hint();
   fan.removeAttribute('aria-busy');
   feathers.forEach((feather) => feather.classList.remove('despierta', 'brilla'));
   hush();
