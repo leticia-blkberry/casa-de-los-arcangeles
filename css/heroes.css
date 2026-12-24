@@ -130,3 +130,6 @@
 
 /* Even lines: no lone last word, and the same breaks before and after the fonts load */
 .cine-t p{text-wrap:balance}
+
+/* 404 page: no hero, so its section clears the header itself */
+.js .perdida{padding-top:var(--head,170px)}

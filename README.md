@@ -10,7 +10,13 @@ The site is **noindex, nofollow**. Every HTML page must include:
 <meta name="robots" content="noindex, nofollow">
 ```
 
-`.htaccess` sends the same rule as a header on Apache hosting. To launch publicly, remove both.
+`.htaccess` sends the same rule as a header on Apache hosting. To launch publicly:
+
+1. Remove that tag from the eleven pages (keep it in `404.html` and the `hero-*.html` drafts) and the rule from `.htaccess`.
+2. If the address changes, replace `https://leticia-blkberry.github.io/casa-de-los-arcangeles/` in every HTML file and in `sitemap.xml`, and `/casa-de-los-arcangeles/` in `404.html`.
+3. Add `Sitemap: <address>/sitemap.xml` to `robots.txt` and submit the sitemap in Google Search Console.
+
+Each page has its own title, description, canonical link, share preview (`images/compartir.jpg`) and structured data. When a course name, phone or address changes, update the structured data in the page's `<head>` too.
 
 ## Pages
 
