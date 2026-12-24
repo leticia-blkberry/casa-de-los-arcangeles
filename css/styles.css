@@ -451,7 +451,7 @@ header{position:relative;z-index:8}
 /* Home: therapies with the photo on the left, Talge's consultation with it on the right */
 .foto-izq>img{object-position:78% 50%}
 @media(min-width:761px){
-  .foto-izq>img{order:-1;border-radius:24px 24px 24px 160px}
+  .foto-izq>img{border-radius:24px 24px 24px 160px}
   .foto-der .wrap{grid-template-columns:1fr .8fr}
   .foto-der .portrait{order:1;border-radius:24px 24px 180px 24px}
 }

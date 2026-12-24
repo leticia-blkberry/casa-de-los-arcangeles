@@ -37,3 +37,5 @@ python3 -m http.server 8000
 `_archivo/inicio-2` holds version 2 of the home page, with a sky video behind the hero (https://www.pexels.com/video/view-of-blue-sky-6601415/, Pexels license). GitHub Pages does not publish folders that start with `_`. To bring it back, move `inicio-2.html` and `video` to the root and `cielo.webp` to `images`, and add `sky.css` and `sky.js` to the end of `css/styles.css` and `js/main.js`. Its header, footer and text date from when it was archived.
 
 Links between pages leave out `.html` (`cursos`, and `./` for home); GitHub Pages finds the file. To preview locally, use a server that does the same, such as `npx serve`: opening the files directly breaks the links.
+
+The `?v=` after each CSS and JS file name makes browsers fetch the new version. Change it in every page whenever that file changes.
