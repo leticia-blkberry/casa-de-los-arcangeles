@@ -173,8 +173,6 @@ footer a{color:inherit;display:inline-block;padding-block:4px;overflow-wrap:anyw
 .spec-top .sk{width:clamp(76px,10vw,128px);height:clamp(76px,10vw,128px)}
 .spec-top h1{margin-bottom:.25em;font-size:clamp(1.8rem,3.6vw,2.8rem)}
 .spec-top>div{min-width:0}
-.back{margin-bottom:.4em!important}
-.back a{color:var(--plum);display:inline-block;padding-block:4px}
 .spec{display:grid;grid-template-columns:.85fr 1fr;gap:clamp(28px,6vw,88px);align-items:center}
 .spec img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:24px 24px 24px clamp(90px,12vw,160px)}
 .spec .btn{margin-top:14px}

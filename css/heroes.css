@@ -113,7 +113,6 @@
 .cine h1{font-size:clamp(2rem,4.2vw,3.4rem)}
 .cine-t p{max-width:min(44ch,50vw);margin:0;font-size:1.2rem;color:#fff}
 .cine .acts{margin-top:28px}
-.cine .back a{color:#fff}
 .cine .spec-top h1{font-size:clamp(1.9rem,4vw,3.2rem)}
 .cine .pausa{right:clamp(4px,2.4vw,44px);bottom:calc(var(--ola) + 8px)}
 /* Over a dark video the see-through header would darken; this keeps its usual color */
@@ -133,3 +132,5 @@
 
 /* 404 page: no hero, so its section clears the header itself */
 .js .perdida{padding-top:var(--head,170px)}
+/* The pendulum hangs on the right: keep it in view when the sides are cropped */
+@media(min-width:761px){.cine video[poster*=radiestesia]{object-position:86% 50%}}
