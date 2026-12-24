@@ -63,7 +63,9 @@ form{margin:0}
 .top nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .top nav a[aria-current]{color:var(--accent-soft);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:7px}
 .top nav .cta{margin-left:10px;padding:11px 24px;border:0;border-radius:24px 24px 24px 4px;background:var(--accent);color:var(--deep);font-weight:600}
-.top nav .cta[aria-current]{background:#fff;color:var(--plum);text-decoration:none}
+.top nav .cta[aria-current]{color:var(--deep);text-decoration-color:var(--plum)}
+.top nav .cta.cita{background:#fff;color:var(--plum)}
+.top nav a{white-space:nowrap}
 .menu{display:none;min-height:44px;padding:10px 20px;background:var(--accent);border:0;border-radius:22px 22px 22px 4px;color:var(--deep);font:600 1rem Figtree,"Figtree A","Figtree R",system-ui,sans-serif}
 /* The header is #5a3778 at 88% over a light page; this is that color, solid */
 footer{background:#6c4d87;color:#f0e5f6;border-top:1px solid #8c6da6}
@@ -402,6 +404,12 @@ header{position:relative;z-index:8}
 :is(.hero,.tint,.talge,.lila,.about,.intro,.night)::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../images/plumas.webp) center/cover;opacity:.2;pointer-events:none}
 :is(.about,.night)::before{background-image:url(../images/plumas-moradas.webp);opacity:.1}
 @media(forced-colors:active){body::before,:is(.hero,.tint,.talge,.lila,.about,.intro,.night)::before{display:none}}
+/* Two buttons in the menu: closer together so it stays on one line */
+@media(min-width:761px) and (max-width:1100px){
+  .top nav{gap:2px}
+  .top nav a{padding-inline:clamp(8px,1.3vw,14px)}
+  .top nav .cta{margin-left:6px;padding-inline:clamp(13px,1.8vw,20px)}
+}
 /* Tablets: the footer needs three columns, not four, for the address to fit */
 @media(min-width:761px) and (max-width:1000px){
   .foot{grid-template-columns:auto 1fr auto;column-gap:40px}
