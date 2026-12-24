@@ -169,10 +169,6 @@ footer a{color:inherit;display:inline-block;padding-block:4px;overflow-wrap:anyw
 /* The top bar icons stay small, but a tap just outside them still counts */
 .social .ico{position:relative}
 .social .ico::after{content:"";position:absolute;inset:-6px -3px}
-.spec-top{display:flex;align-items:center;gap:clamp(20px,3.500vw,48px)}
-.spec-top .sk{width:clamp(76px,10vw,128px);height:clamp(76px,10vw,128px)}
-.spec-top h1{margin-bottom:.25em;font-size:clamp(1.8rem,3.6vw,2.8rem)}
-.spec-top>div{min-width:0}
 .spec{display:grid;grid-template-columns:.85fr 1fr;gap:clamp(28px,6vw,88px);align-items:center}
 .spec img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:24px 24px 24px clamp(90px,12vw,160px)}
 .spec .btn{margin-top:14px}
@@ -309,7 +305,6 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2p
   .hero,.about,.nighthead,.home-t,.talge .wrap,.trips,.spec,.course,.two,.ther,.acc,.contact{grid-template-columns:minmax(0,1fr)}
   .top nav .cta{margin:8px 0 6px;text-align:center}
   .circle img{aspect-ratio:4/3;height:auto;border-top-right-radius:0}
-  .spec-top{align-items:flex-start}
   .spec img{aspect-ratio:4/3}
   .story{padding:36px 20px 8px}
   .skills{padding:28px 20px 48px}
@@ -323,9 +318,6 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2p
   .acts form{width:100%}
   .mp li{grid-template-columns:1fr auto}
   .mp .btn{grid-column:1/-1}
-}
-@media(max-width:400px){
-  .spec-top{flex-direction:column;gap:12px}
 }
 @media(max-width:350px){
   h2{font-size:1.32rem}
