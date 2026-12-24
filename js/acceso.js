@@ -23,7 +23,7 @@
     const images = new URL('../images/', document.querySelector('script[src*="acceso.js"]').src).href;
     const gate = document.createElement('main');
     gate.className = 'acceso';
-    gate.innerHTML = `<form><img src="${images}logo-blanco.png" width="611" height="640" alt="La Casa de los Arcángeles">
+    gate.innerHTML = `<form><img src="${images}logo-blanco.svg" width="611" height="640" alt="La Casa de los Arcángeles">
 <h1>Acceso Privado</h1><p>Escribe la contraseña para entrar al sitio.</p>
 <label for="clave">Contraseña</label>
 <input id="clave" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required aria-describedby="clave-aviso">
