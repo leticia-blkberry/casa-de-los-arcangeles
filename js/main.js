@@ -1,13 +1,19 @@
 const menu = document.querySelector('.menu');
 const nav = document.getElementById('nav');
+const sub = nav.querySelector('.sub');
+const wide = () => getComputedStyle(menu).display === 'none';
 const setMenu = (open) => {
   nav.classList.toggle('open', open);
+  if (!open) sub.open = false;
   menu.setAttribute('aria-expanded', open);
 };
 menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && nav.classList.contains('open')) {
+  if (event.key === 'Escape' && sub.open) {
+    sub.open = false;
+    sub.querySelector('summary').focus();
+  } else if (event.key === 'Escape' && nav.classList.contains('open')) {
     setMenu(false);
     menu.focus();
   }
@@ -21,6 +27,13 @@ header.addEventListener('focusout', (event) => {
 });
 document.addEventListener('click', (event) => {
   if (!header.contains(event.target)) setMenu(false);
+});
+// On wide screens the specialties list floats over the page, so it closes the same way.
+sub.addEventListener('focusout', (event) => {
+  if (wide() && event.relatedTarget && !sub.contains(event.relatedTarget)) sub.open = false;
+});
+document.addEventListener('click', (event) => {
+  if (wide() && !sub.contains(event.target)) sub.open = false;
 });
 addEventListener('pagehide', () => setMenu(false));
 
