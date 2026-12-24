@@ -65,7 +65,8 @@ form{margin:0}
 .top nav .cta{margin-left:10px;padding:11px 24px;border:0;border-radius:24px 24px 24px 4px;background:var(--accent);color:var(--deep);font-weight:600}
 .top nav .cta[aria-current]{background:#fff;color:var(--plum);text-decoration:none}
 .menu{display:none;min-height:44px;padding:10px 20px;background:var(--accent);border:0;border-radius:22px 22px 22px 4px;color:var(--deep);font:600 1rem Figtree,"Figtree A","Figtree R",system-ui,sans-serif}
-footer{background:var(--plum);color:#f0e5f6;border-top:1px solid #8c6da6}
+/* The header is #5a3778 at 88% over a light page; this is that color, solid */
+footer{background:#6c4d87;color:#f0e5f6;border-top:1px solid #8c6da6}
 .foot{max-width:1240px;margin:auto;padding:56px max(5vw,20px) 24px;display:grid;grid-template-columns:1fr 1fr 1.4fr 1fr;gap:32px}
 .foot img{width:150px}
 .foot h2{font-size:1.1rem;color:#fff}
