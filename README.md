@@ -42,4 +42,4 @@ The `?v=` after each CSS and JS file name makes browsers fetch the new version. 
 
 ## Hidden game
 
-`js/juego.js` and `css/juego.css` are Las Siete Plumas, a listen-and-repeat game with one feather per archangel. It opens from the footer logo or by typing `angel` on any page, and its files load only then. After changing either file, raise the number in `juego.js?v=1` at the end of `js/main.js` so visitors get the new version.
+`js/juego.js` and `css/juego.css` are Las Siete Plumas, a listen-and-repeat game with one feather per archangel. It opens from the footer logo, by typing `angel` on any page, or from any link to `#siete-plumas` (the zero on the 404 page, the invitation on Angelología, the feather on Contacto). Adding `#siete-plumas` to any address of the site opens it directly. Its files load only then. After changing either file, raise the number in `juego.js?v=2` at the end of `js/main.js` so visitors get the new version.

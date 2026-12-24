@@ -149,8 +149,9 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
   }
 }
 
-// A small secret: the footer logo, or typing "angel", opens a game. Its files load only then.
-const openGame = () => import('./juego.js?v=1').then((game) => game.open()).catch(() => {});
+// A small secret: the footer logo, typing "angel" or any link to #siete-plumas opens a game.
+// Its files load only then.
+const openGame = () => import('./juego.js?v=2').then((game) => game.open()).catch(() => {});
 const seal = document.querySelector('.foot > img');
 if (seal && 'showModal' in HTMLDialogElement.prototype) {
   const secret = document.createElement('button');
@@ -167,3 +168,6 @@ document.addEventListener('keydown', (event) => {
   typed = (typed + event.key.toLowerCase()).slice(-5);
   if (typed === 'angel') openGame();
 });
+const byLink = () => { if (location.hash === '#siete-plumas') openGame(); };
+addEventListener('hashchange', byLink);
+byLink();

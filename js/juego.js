@@ -199,6 +199,8 @@ dialog.addEventListener('keydown', (event) => {
   if (feathers[note] && !event.repeat && !event.ctrlKey && !event.metaKey && !event.altKey) touch(note);
 });
 dialog.addEventListener('close', () => {
+  // So the same link works again
+  if (location.hash === '#siete-plumas') history.replaceState(null, '', location.pathname + location.search);
   reset();
   audio?.suspend();
 });
