@@ -517,3 +517,11 @@ html:not(.js) .pluma-sola{display:none}
 .pluma-visita path{fill:var(--plum)}
 @media(prefers-reduced-motion:no-preference){.pluma-visita:not(.aqui){translate:0 -26px}}
 @media(min-width:600px) and (max-width:1340px){.legal{padding-right:calc(max(2vw,8px) + 66px)}}
+/* Especialidades: title and links share one line wherever they fit */
+@media(min-width:741px){
+  .mapa>div{display:flex;align-items:baseline;gap:clamp(16px,3.4vw,48px)}
+  .mapa h2{flex:none}
+  .mapa ul{flex:1;flex-wrap:nowrap;gap:0 clamp(12px,2.2vw,32px)}
+  .mapa a{white-space:nowrap}
+}
+@media(min-width:741px) and (max-width:900px){.mapa>div{gap:16px}.mapa ul{gap:0 10px;justify-content:space-between}.mapa a{font-size:.94rem}}
