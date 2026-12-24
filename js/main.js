@@ -19,8 +19,6 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-// The open phone menu covers the page, so it closes when focus or a tap lands
-// outside it, and when the visitor comes back to the page with the back button.
 const header = document.querySelector('.top');
 header.addEventListener('focusout', (event) => {
   if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
@@ -28,7 +26,6 @@ header.addEventListener('focusout', (event) => {
 document.addEventListener('click', (event) => {
   if (!header.contains(event.target)) setMenu(false);
 });
-// On wide screens the specialties list floats over the page, so it closes the same way.
 sub.addEventListener('focusout', (event) => {
   if (wide() && event.relatedTarget && !sub.contains(event.relatedTarget)) sub.open = false;
 });
@@ -52,7 +49,6 @@ for (const button of document.querySelectorAll('.copy')) {
   });
 }
 
-// The contact form has no server: it opens WhatsApp with the message written.
 const form = document.getElementById('wa-form');
 if (form) {
   form.addEventListener('submit', (event) => {
@@ -63,14 +59,12 @@ if (form) {
   });
 }
 
-// Titles rise in once, word by word, when they reach the screen. Without this script, or
-// with reduced motion, they are simply visible.
 if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   const seen = new IntersectionObserver((entries) => {
     for (const { isIntersecting, target } of entries) {
       if (!isIntersecting) continue;
       seen.unobserve(target);
-      const box = target.firstElementChild ?? target; // a title may be a link
+      const box = target.firstElementChild ?? target;
       const text = box.textContent;
       const words = text.trim().split(/\s+/);
       box.replaceChildren(...words.flatMap((word, i) => {
@@ -92,8 +86,6 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
     seen.observe(title);
   }
 
-  // Specialty icons move once when they arrive. The class then comes off, so
-  // hovering can play them again.
   const icons = new IntersectionObserver((entries) => {
     for (const { isIntersecting, target } of entries) {
       if (!isIntersecting) continue;
@@ -104,9 +96,6 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
   }, { threshold: 0.35 });
   for (const list of document.querySelectorAll('.skills ul')) icons.observe(list);
 
-  // Photos lift into place once, then a streak of light crosses them, like the
-  // buttons on hover. An img cannot hold an overlay, so the streak is a
-  // temporary element laid over it.
   const glint = (img) => {
     const box = img.getBoundingClientRect();
     const streak = document.createElement('span');
@@ -149,9 +138,10 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
   }
 }
 
-// A small secret: the footer logo, typing "angel" or any link to #siete-plumas opens a game.
-// Its files load only then.
-const openGame = () => import('./juego.js?v=5').then((game) => game.open()).catch(() => {});
+const openGame = () => {
+  if (document.documentElement.matches('.cerrado')) return;
+  import('./juego.js?v=6').then((game) => game.open()).catch(() => {});
+};
 const seal = document.querySelector('.foot > img');
 if (seal && 'showModal' in HTMLDialogElement.prototype) {
   const secret = document.createElement('button');
@@ -172,8 +162,6 @@ const byLink = () => { if (location.hash === '#siete-plumas') openGame(); };
 addEventListener('hashchange', byLink);
 byLink();
 
-// While the footer is on screen, a feather appears in its corner at random moments, stays 7 seconds and leaves.
-// It waits if someone is pointing at it or has reached it with the keyboard.
 const footer = document.querySelector('footer');
 if (footer) {
   const visit = document.createElement('a');
@@ -194,7 +182,7 @@ if (footer) {
   };
   const arrive = () => {
     visit.classList.add('aqui');
-    later(leave, 7.8); // 7 seconds once it has faded in
+    later(leave, 7.8);
   };
   new IntersectionObserver(([{ isIntersecting }]) => {
     if (visit.matches('.aqui')) return;

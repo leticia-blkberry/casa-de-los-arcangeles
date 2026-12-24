@@ -1,5 +1,3 @@
-// Hero video: starts by itself unless the visitor asked for less motion or
-// less data, always has a pause button, and rests while off screen.
 const sky = document.querySelector('.sky-v');
 if (sky) {
   const toggle = document.querySelector('.sky-b');

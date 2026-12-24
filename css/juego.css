@@ -1,4 +1,3 @@
-/* Las Siete Plumas, the hidden game. Loaded by js/juego.js */
 html:has(.juego[open]){overflow:hidden}
 .juego{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:auto;overscroll-behavior:contain;color:#fff;background:radial-gradient(75% 60% at 50% 62%,#7a559d 0,#5a3778 58%,#432459 100%)}
 .juego::before{content:"";position:fixed;inset:0;background:url(../images/plumas-moradas.webp) center/cover;opacity:.14;pointer-events:none}
@@ -40,13 +39,11 @@ html:has(.juego[open]){overflow:hidden}
 .cuenco>p{grid-area:1/1;transition:opacity .2s}
 .cuenco .nombre{opacity:0;font:700 max(12px,calc(var(--R)*.088))/1 var(--display);letter-spacing:-.03em}
 .nombra .nombre{opacity:1}.nombra .cuenta{opacity:0}
-/* One breath between rounds: the bowl grows and rests */
 .cuenco{transition:scale 1s ease-in-out}
 [data-estado=inhala] .cuenco{scale:1.3;transition-duration:3s}
 [data-estado=exhala] .cuenco{scale:.92;transition-duration:4s}
 :is([data-estado=inhala],[data-estado=exhala]) .ronda{font-size:max(12px,calc(var(--R)*.092))}
 :is([data-estado=inhala],[data-estado=exhala]) .ronda-texto{display:none}
-/* The card at the end */
 .tarjeta{width:min(100%,46vh,450px);height:auto;border-radius:28px 28px 28px 4px;box-shadow:0 10px 32px rgba(20,5,32,.35)}
 .juego[open] .tarjeta{animation:entra .8s ease-out}
 [data-estado=tarjeta] .juego-aviso{min-height:0}
@@ -72,7 +69,6 @@ html:has(.juego[open]){overflow:hidden}
   .cuerpo{fill:Canvas;stroke:ButtonText}:is(.p7.brilla,.p7.pista) .cuerpo{fill:Highlight}.p7:focus-visible .cuerpo{stroke:Highlight}
   .juego .btn,.juego-cerrar{border:1px solid ButtonText}
 }
-/* Phones on their side: the fan next to the words */
 @media(max-height:560px) and (min-width:560px){
   .juego-caja{--R:min(25vw,68vh);grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:28px;padding:16px 24px}
   .abanico,.tarjeta{grid-row:1/3}

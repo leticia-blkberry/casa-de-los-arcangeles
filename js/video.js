@@ -1,5 +1,3 @@
-// Hero video of the inner pages. It starts by itself unless the visitor asked for less
-// motion or less data, always has a pause button, and rests while off screen.
 const hero = document.querySelector('.cine');
 const film = hero.querySelector('video');
 const button = hero.querySelector('.pausa');

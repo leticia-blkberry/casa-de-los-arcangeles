@@ -1,8 +1,5 @@
-// Las Siete Plumas: a hidden listen-and-repeat game. Loaded only when someone finds it.
-// Nobody loses: after a wrong note the same melody is offered again.
 const base = new URL('../', import.meta.url).href;
 
-// Traditional ray colors, with a pentatonic scale so any order sounds good.
 const FEATHERS = [
   ['Miguel', 'azul', '#9cc0ff', 261.63],
   ['Jofiel', 'dorado', '#ffdc80', 293.66],
@@ -14,8 +11,6 @@ const FEATHERS = [
 ];
 const ROUNDS = FEATHERS.length;
 
-// The card at the end: one message per archangel, in the order of the feathers.
-// Title, then the text in two short lines. Change the words here.
 const MESSAGES = [
   ['Confía en Tu Fuerza', 'Hoy puedes dar un paso', 'con calma.'],
   ['Mira con Ojos Nuevos', 'También hay belleza', 'en lo sencillo.'],
@@ -67,12 +62,11 @@ let audio;
 let sound = true;
 let melody = [];
 let step = 0;
-let misses = 0; // in this round; from the second on, the next feather is lit
-let run = 0; // each new playback cancels the one before
+let misses = 0;
+let run = 0;
 
 const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
-// A singing bowl: a low note plus two soft, uneven overtones that fade slowly.
 const ring = (note, volume = 1) => {
   if (!sound) return;
   try {
@@ -90,7 +84,7 @@ const ring = (note, volume = 1) => {
       tone.start(now);
       tone.stop(now + length);
     }
-  } catch { /* without sound the lights still show the melody */ }
+  } catch {  }
 };
 
 const glow = (note, ms = 520) => {
@@ -100,7 +94,6 @@ const glow = (note, ms = 520) => {
   feather.timer = setTimeout(() => feather.classList.remove('brilla'), ms);
 };
 
-// The bowl in the center shows the archangel of the feather that sounds, then the round again.
 let naming;
 const sayName = (note, ms) => {
   clearTimeout(naming);
@@ -136,7 +129,6 @@ const listen = async (intro) => {
   main.textContent = 'Escuchar otra vez';
   fan.setAttribute('aria-busy', 'true');
   showRound(melody.length, `de ${ROUNDS}`);
-  // The whole melody by name, for those who cannot see the lights.
   const names = document.createElement('span');
   names.className = 'sr';
   names.textContent = ` ${melody.map((note) => FEATHERS[note][0]).join(', ')}.`;
@@ -163,7 +155,6 @@ const grow = () => {
   misses = 0;
 };
 
-// One calm breath between rounds. "Continuar" skips it.
 let skip;
 const breathe = async (id) => {
   hush();
@@ -187,14 +178,13 @@ const picture = (src) => new Promise((resolve) => {
   img.src = base + src;
 });
 
-// Each game gives a different archangel until all seven have appeared.
 let unseen = [];
 const chooseNote = () => {
   if (!unseen.length) unseen = FEATHERS.map((_, note) => note);
   return unseen.splice(Math.floor(Math.random() * unseen.length), 1)[0];
 };
 
-let shared; // what the share button sends
+let shared;
 const drawCard = async (note) => {
   const [name] = FEATHERS[note];
   const [title, ...lines] = MESSAGES[note];
@@ -215,7 +205,6 @@ const drawCard = async (note) => {
     const width = 1350 * plumage.width / plumage.height;
     pen.drawImage(plumage, (1080 - width) / 2, 0, width, 1350);
     pen.globalAlpha = 1;
-    // Keep the texture but only in lilac, without the photo's warm tint
     pen.globalCompositeOperation = 'color';
     pen.fillRect(0, 0, 1080, 1350);
     pen.globalCompositeOperation = 'source-over';
@@ -260,7 +249,6 @@ const drawCard = async (note) => {
   pen.font = '500 46px Figtree, sans-serif';
   lines.forEach((line, i) => pen.fillText(line, 540, 954 + i * 60));
   if (logo) {
-    // The logo file is white: paint it purple on its own layer first
     const seal = document.createElement('canvas');
     seal.width = logo.width;
     seal.height = logo.height;
@@ -280,7 +268,6 @@ const drawCard = async (note) => {
   const text = `Mi pluma fue la de ${name}: «${title}». Despierta las tuyas en La Casa de los Arcángeles: ${LINK}`;
   shared = { files: [new File([blob], save.download, { type: 'image/jpeg' })], text };
   share.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
-  // Phones can send the picture itself; elsewhere the button opens WhatsApp with the link.
   if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: shared.files })) {
     share.textContent = 'Compartir tarjeta';
     share.removeAttribute('target');
@@ -330,7 +317,7 @@ const win = async () => {
   try {
     await Promise.all([drawCard(note), wait(1500)]);
   } catch {
-    return; // no card, the feathers stay
+    return;
   }
   if (id !== run) return;
   mood('tarjeta');
@@ -414,7 +401,6 @@ dialog.addEventListener('keydown', (event) => {
   if (feathers[note] && !event.repeat && !event.ctrlKey && !event.metaKey && !event.altKey) touch(note);
 });
 dialog.addEventListener('close', () => {
-  // So the same link works again
   if (location.hash === '#siete-plumas') history.replaceState(null, '', location.pathname + location.search);
   reset();
   audio?.suspend();

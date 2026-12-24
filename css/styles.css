@@ -1,8 +1,6 @@
 @font-face{font-family:Cinzel;src:url(../fonts/cinzel.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Cinzel;src:url(../fonts/cinzel-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Figtree;src:url(../fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-/* Stand-ins while the fonts load, sized to match them so the page does not jump:
-   Arial and Times on computers and iPhones, Roboto on Android */
 @font-face{font-family:"Figtree A";src:local("Arial"),local("ArialMT"),local("Liberation Sans");font-weight:300 500;size-adjust:99.1%;ascent-override:95.8%;descent-override:25.2%;line-gap-override:0%}
 @font-face{font-family:"Figtree A";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");font-weight:501 900;size-adjust:94.7%;ascent-override:100.3%;descent-override:26.4%;line-gap-override:0%}
 @font-face{font-family:"Figtree R";src:local("Roboto"),local("Roboto-Regular");font-weight:300 500;size-adjust:100%;ascent-override:95%;descent-override:25%;line-gap-override:0%}
@@ -20,7 +18,6 @@
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:146px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Figtree,"Figtree A","Figtree R",system-ui,sans-serif;overflow-x:clip}
-/* Feathers stay put while the page scrolls; a fixed layer, because iPhones ignore background-attachment */
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../images/plumas.webp) center/cover;opacity:.2;pointer-events:none}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3,h4{font-family:var(--display);font-weight:700;line-height:1.16;letter-spacing:-.03em;margin:0 0 .5em;text-wrap:balance}
@@ -49,7 +46,6 @@ form{margin:0}
 .mp .btn.alt{background:var(--accent)}
 .more{font-weight:600;padding-block:10px;display:inline-block}
 
-/* Header and footer */
 .bar{min-height:44px;display:flex;align-items:center;gap:6px 28px;background:var(--ink);color:#fff;padding:5px max(5vw,20px,calc((100vw - 1240px)/2 + 62px));font-size:.95rem;font-weight:600}
 .bar a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:34px}
 .bar a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -88,7 +84,6 @@ form{margin:0}
   .top nav .sub a{padding:11px 22px}
 }
 .menu{display:none;min-height:44px;padding:10px 20px;background:var(--accent);border:0;border-radius:22px 22px 22px 4px;color:var(--deep);font:600 1rem Figtree,"Figtree A","Figtree R",system-ui,sans-serif}
-/* The header is #5a3778 at 88% over a light page; this is that color, solid */
 footer{background:#6c4d87;color:#f0e5f6}
 .foot{max-width:1240px;margin:auto;padding:56px max(5vw,20px) 24px;display:grid;grid-template-columns:1fr 1fr 1.4fr 1fr;gap:32px}
 .foot img{width:150px}
@@ -112,10 +107,8 @@ footer a{color:inherit;display:inline-block;padding-block:4px;overflow-wrap:anyw
 .mapa a:is(:hover,[aria-current]){text-decoration:underline;text-underline-offset:5px}
 .legal{max-width:1240px;margin:auto;padding:0 max(5vw,20px) 32px;font-size:.9rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 32px}
 
-/* Home */
 .hero{background:var(--lilac);color:var(--ink);display:grid;grid-template-columns:1fr 1.15fr;min-height:min(680px,calc(100vh - 154px))}
 .say{padding:48px 2vw 72px max(5vw,20px,calc((100vw - 1240px)/2 + 62px));align-self:center}
-/* Sized so the title always fits on two lines beside the wing */
 .say h1{font-size:min(3.8vw,2.95rem);min-width:10.9em}
 .say p{font-size:1.2rem;color:var(--soft);max-width:40ch;margin-bottom:1.6em}
 .wing{align-self:start;justify-self:end;width:100%;height:auto;max-height:clamp(600px,calc(100vh - 132px),960px);padding:16px 16px 20px 0;position:relative;z-index:6;pointer-events:none}
@@ -182,8 +175,6 @@ footer a{color:inherit;display:inline-block;padding-block:4px;overflow-wrap:anyw
 .trips{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
 .trips img{border-radius:24px 120px 24px 24px}
 
-/* Inner pages */
-/* The top bar icons stay small, but a tap just outside them still counts */
 .social .ico{position:relative}
 .social .ico::after{content:"";position:absolute;inset:-6px -3px}
 .spec{display:grid;grid-template-columns:.85fr 1fr;gap:clamp(28px,6vw,88px);align-items:center}
@@ -216,7 +207,6 @@ details>div{padding-bottom:12px}
 .lila .two form{margin-top:12px}
 :is(.night,.lila) .wrap.two{margin-block:0}
 .night p a,.about p a,.cine-t p a{color:#fff}
-/* First section under every inner hero: deep purple, running up behind the wave */
 .prima{margin-top:calc(var(--ola)*-1)}
 .prima>.wrap{padding-top:calc(clamp(48px,7vw,96px) + var(--ola)*.6)}
 .night .price{color:var(--ink)}
@@ -228,7 +218,6 @@ details>div{padding-bottom:12px}
 .night .menu-t li:target{background:#6c4d87;box-shadow:-16px 0 0 #6c4d87,16px 0 0 #6c4d87,-20px 0 0 var(--accent)}
 .night :is(.acc li,.where){color:var(--ink)}
 .night .acc p a{color:var(--plum)}
-/* Links between related therapies, courses and specialties */
 .rel{font-size:.95rem}
 .rel a{display:inline-block;padding-block:2px;font-weight:600}
 .menu-t .rel{margin-top:4px}
@@ -254,7 +243,6 @@ label{display:block;font-weight:600;margin:0 0 6px}
 input,select,textarea{width:100%;min-height:48px;padding:11px 14px;margin-bottom:18px;border:1px solid #8f7a9b;border-radius:4px;background:#fff;color:var(--ink);font:1rem/1.4 Figtree,"Figtree A","Figtree R",system-ui,sans-serif}
 .where a{overflow-wrap:anywhere}
 .where{background:var(--accent);padding:28px;border-radius:24px 24px 24px 72px;box-shadow:var(--sh);align-self:start}
-/* Lilac cards: darker small text and rules, so both stay readable */
 :is(.price,.acc,.where,.lila) :is(dt,.clabe span,p,li>p:last-child){color:var(--ink)}
 :is(.price,.where,.lila) :is(dl div,summary){border-color:#ab8ac4}
 .where dl div{position:relative;padding-left:56px;min-height:64px}
@@ -262,7 +250,6 @@ input,select,textarea{width:100%;min-height:48px;padding:11px 14px;margin-bottom
 .where .ico svg{width:20px;height:20px;fill:#fff}
 .where dl{margin:0}.where dl div:last-child{border:0}
 
-/* Soft shadows; darker on purple so they still show */
 :root{--sh-s:0 4px 14px rgba(33,12,48,.14);--sh:0 10px 32px rgba(33,12,48,.14)}
 .bar,.top,.night,.about,footer{--sh-s:0 3px 12px rgba(20,5,32,.21);--sh:0 10px 30px rgba(20,5,32,.23)}
 .top{box-shadow:0 4px 18px rgba(20,5,32,.19)}
@@ -276,15 +263,12 @@ main img,.price,.acc li,.portrait{box-shadow:var(--sh)}
 .cards h3,.cards p,.cards b{padding-inline:22px}
 .cards p{margin-bottom:.2em}
 .cards b{display:block}
-/* The footer opens with the hero's wave. It lies over the end of the last section,
-   which gets that much extra room so its color runs on behind the curve. */
 :root{--ola:clamp(56px,8vw,120px)}
 main>:is(.night,.talge,.lila,.tint):last-child{padding-bottom:var(--ola)}
 main>.wrap:last-child{margin-bottom:var(--ola)}
 footer{position:relative;z-index:1}
 footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:var(--ola);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%236c4d87' d='M0 74C190 8 392 20 610 66S1030 128 1218 74C1310 48 1382 40 1440 52V120H0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 -4px 9px rgba(20,5,32,.15));clip-path:inset(-40px 0 1px);pointer-events:none}
 
-/* Glass hover: clear tint, lit edge, a sweep of light */
 :is(.btn,.top .cta,.menu,.copy,.jump a,a.ico,.tel .ico):not(#_){--shine:.55;background-image:linear-gradient(112deg,transparent 40%,rgba(255,255,255,var(--shine)) 50%,transparent 60%);background-size:300% 100%;background-position:100% 0;background-repeat:no-repeat;background-origin:border-box;transition:background-color .25s,box-shadow .25s,transform .25s}
 @media(hover:hover){
   :is(.btn,.top .cta,.menu,.copy,.jump a,a.ico):not(#_):hover,.tel:hover .ico:not(#_){--shine:.8;background-color:var(--glass,rgba(178,140,212,.6));color:var(--on,var(--deep));-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -10px 18px -8px rgba(255,255,255,.35),0 8px 22px rgba(33,12,48,.14);transform:translateY(-2px);text-decoration:none;background-position:0 0;transition:background-color .25s,box-shadow .25s,transform .25s,background-position .7s ease-out}
@@ -305,7 +289,6 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2p
   .price{grid-column:1/-1}
   .cards{grid-template-columns:1fr 1fr}
 }
-/* The menu needs its own room from here down */
 @media(max-width:940px){
   .top{flex-wrap:wrap}
   .js .menu{display:block}
@@ -374,7 +357,6 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2p
   .cols{columns:1}
 }
 
-/* Specialty icons: each moves once on arrival (js/main.js adds .play) and again on hover or focus */
 @media(prefers-reduced-motion:no-preference){
   .skills li:nth-child(2){--d:.12s}.skills li:nth-child(3){--d:.24s}.skills li:nth-child(4){--d:.36s}.skills li:nth-child(5){--d:.48s}.skills li:nth-child(6){--d:.6s}
   .skills a:is(:hover,:focus-visible){--d:0s}
@@ -406,7 +388,6 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2p
 @keyframes twinkle{from{transform:scale(0) rotate(-90deg)}60%{transform:scale(1.25) rotate(8deg)}}
 @keyframes pop{from{transform:scale(0);opacity:0}}
 
-/* Photos lift in and catch the light; js/main.js adds these classes */
 @media(prefers-reduced-motion:no-preference){
   .lift{opacity:0}
   .lifted{animation:lift .75s cubic-bezier(.2,.7,.2,1)}
@@ -419,7 +400,6 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2p
 @keyframes sheen{from{transform:translateX(-900px)}}
 @media print{.lift{opacity:1!important}}
 
-/* Titles rise in word by word; js/main.js marks every h2 and h3 */
 @media(prefers-reduced-motion:no-preference){
   h1 span,.rise.in span{display:inline-block;animation:rise .7s cubic-bezier(.2,.7,.2,1) calc(var(--i)*70ms) backwards}
   .rise:not(.in){opacity:0}
@@ -431,13 +411,9 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2p
   .sk,.skills a::after{transition:none}
   :is(.btn,.top .cta,.menu,.copy,.jump a,a.ico,.tel .ico):not(#_):not(#_):not(#_){transition:none;transform:none;background-image:none}
 }
-/* Buttons have no outline; high-contrast modes drop fills, so they get one there */
 @media(forced-colors:active){.btn,.top .cta,.menu,.copy,.jump a,.ico{border:1px solid ButtonText}}
 
-/* Sticky header: the top bar scrolls away, the logo and menu stay.
-   Short screens (a phone on its side, 400% zoom) keep the header in place. */
 header{position:relative;z-index:8}
-/* The first section runs up behind the see-through header and its rounded corners */
 .js{--head:124px}
 @media(max-width:760px){.js{--head:115px}}
 .js header{margin-bottom:calc(-1*var(--head))}
@@ -448,27 +424,20 @@ header{position:relative;z-index:8}
   .js header:has(.bar :focus-visible){top:0}
 }
 
-/* Feathers behind every section. Each one shows its part of the same still picture:
-   the fixed layer is cropped by the section, which also works on iPhones.
-   Purple sections use a purple version so white text keeps its contrast. */
 :is(.hero,.tint,.talge,.lila,.about,.intro,.night){position:relative;clip-path:inset(0)}
 :is(.hero,.tint,.talge,.lila,.about,.intro,.night)::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../images/plumas.webp) center/cover;opacity:.2;pointer-events:none}
 :is(.about,.night)::before{background-image:url(../images/plumas-moradas.webp);opacity:.1}
 @media(forced-colors:active){body::before,:is(.hero,.tint,.talge,.lila,.about,.intro,.night)::before{display:none}}
-/* Two buttons in the menu: closer together so it stays on one line */
 @media(min-width:941px) and (max-width:1100px){
   .top nav{gap:0}
   .top nav>a,.sub summary{padding-inline:clamp(7px,1.1vw,13px)}
   .top nav .cta{margin-left:6px;padding-inline:clamp(13px,1.8vw,20px)}
 }
-/* Tablets: the footer needs three columns, not four, for the address to fit */
 @media(min-width:761px) and (max-width:1000px){
   .foot{grid-template-columns:auto 1fr auto;column-gap:40px}
   .foot>:nth-child(4){grid-column:2/-1}
 }
 @media(max-width:350px){.skills ul{grid-template-columns:minmax(0,1fr)}}
-/* Every second course has its photo on the right. The order on the page stays
-   text, then price, so it matches the reading and keyboard order. */
 @media(min-width:761px){
   .flip{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
   .flip .pic{grid-column:-2/-1;grid-row:1}
@@ -480,7 +449,6 @@ header{position:relative;z-index:8}
   .flip .price{grid-column:2;grid-row:1}
 }
 
-/* Home: therapies with the photo on the left, Talge's consultation with it on the right */
 .foto-izq>img{object-position:78% 50%}
 @media(min-width:761px){
   .foto-izq>img{border-radius:24px 24px 24px 160px}
@@ -490,34 +458,28 @@ header{position:relative;z-index:8}
 @media(max-width:760px){.foto-izq>img{height:auto;aspect-ratio:1;object-position:85% 50%}}
 .night .price .btn.alt{--glass:rgba(255,255,255,.4);--on:var(--deep)}
 
-/* A price card on a lilac section turns pale so it still stands out */
 .lila .price{background:var(--lilac)}
 @media(max-width:360px){.menu-t :is(h3,h4){font-size:1rem;letter-spacing:-.04em}}
-/* Therapies grouped by type */
 .grupo{font-size:1.5rem;color:var(--accent);margin:1.6em 0 .3em}
 .grupo:first-child{margin-top:0}
 .ther+.ther{margin-top:clamp(40px,4vw,56px)}
 .grupo+.menu-t{margin-top:0}
 .ther+.ask{margin:1.6em 0;max-width:60ch}
 @media(min-width:761px){.ther .side{position:sticky;top:150px;align-self:start}}
-/* The footer logo hides a game */
 .secreto{align-self:start;justify-self:start;padding:0;border:0;background:none;cursor:pointer;border-radius:8px}
 .secreto img{transform-origin:40% 90%;transition:rotate .5s cubic-bezier(.3,1.6,.5,1)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.secreto:hover img{rotate:-5deg}}
-/* Other ways into the game */
 .pluma-sola{display:grid;place-items:center;width:56px;height:72px;margin:calc(clamp(48px,7vw,96px)*-.55) auto clamp(28px,4vw,48px);border-radius:24px}
 .pluma-sola svg{height:60px;width:auto;overflow:visible;transform-origin:50% 100%;transition:rotate .5s cubic-bezier(.3,1.6,.5,1)}
 .pluma-sola path{fill:#6c4d87;stroke:var(--accent);stroke-width:5}
 .pluma-sola .n{fill:none;stroke-width:3.5}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.pluma-sola:hover svg{rotate:-12deg}}
 html:not(.js) .pluma-sola{display:none}
-/* A feather that visits the footer corner now and then */
 .pluma-visita{position:absolute;right:max(2vw,8px);bottom:12px;margin:0;opacity:0;visibility:hidden;transition:opacity .8s,translate .8s,visibility 0s .8s}
 .pluma-visita.aqui{opacity:1;visibility:visible;transition:opacity .8s,translate .8s}
 .pluma-visita path{fill:var(--plum)}
 @media(prefers-reduced-motion:no-preference){.pluma-visita:not(.aqui){translate:0 -26px}}
 @media(min-width:600px) and (max-width:1340px){.legal{padding-right:calc(max(2vw,8px) + 66px)}}
-/* Especialidades: title and links share one line wherever they fit */
 @media(min-width:741px){
   .mapa>div{display:flex;align-items:baseline;gap:clamp(16px,3.4vw,48px)}
   .mapa h2{flex:none}
@@ -525,3 +487,16 @@ html:not(.js) .pluma-sola{display:none}
   .mapa a{white-space:nowrap}
 }
 @media(min-width:741px) and (max-width:900px){.mapa>div{gap:16px}.mapa ul{gap:0 10px;justify-content:space-between}.mapa a{font-size:.94rem}}
+.cerrado body>:not(.acceso,noscript){display:none!important}
+.acceso{position:relative;isolation:isolate;min-height:100vh;min-height:100dvh;margin:0;display:grid;place-items:center;padding:32px 20px;background:radial-gradient(75% 60% at 50% 45%,#7a559d 0,#5a3778 58%,#432459 100%);color:#fff;text-align:center}
+.acceso::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../images/plumas-moradas.webp) center/cover;opacity:.14;pointer-events:none}
+.acceso form{width:min(100%,380px)}
+.acceso img{box-shadow:none;width:150px;margin:0 auto 24px}
+.acceso h1{font-size:clamp(1.7rem,6vw,2.4rem);margin-bottom:.35em}
+.acceso form>p{margin:0 0 24px}
+.acceso label{display:block;margin-bottom:6px;text-align:left;font-weight:600}
+.acceso #clave{width:100%;min-height:52px;padding:12px 16px;border:2px solid #fff;border-radius:4px;background:#fff;color:var(--ink);font:inherit}
+.acceso .ver{display:flex;align-items:center;gap:10px;min-height:48px;margin:4px 0 0;font-weight:400;cursor:pointer}
+.acceso .ver input{width:22px;height:22px;margin:0;accent-color:var(--accent)}
+.acceso #clave-aviso{min-height:1.6em;margin:4px 0 12px;font-weight:600}
+.acceso .btn{width:100%;--glass:rgba(255,255,255,.2);--on:#fff}

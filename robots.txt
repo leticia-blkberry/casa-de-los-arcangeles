@@ -1,4 +1,2 @@
-# Crawling stays allowed on purpose: search engines must be able to open a page
-# to see its "noindex, nofollow" tag. A Disallow rule here would hide that tag.
 User-agent: *
 Disallow:

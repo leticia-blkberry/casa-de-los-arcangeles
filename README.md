@@ -42,4 +42,14 @@ The `?v=` after each CSS and JS file name makes browsers fetch the new version. 
 
 ## Hidden game
 
-`js/juego.js` and `css/juego.css` are Las Siete Plumas, a listen-and-repeat game with one feather per archangel. It opens from the footer logo, by typing `angel` on any page, or from any link to `#siete-plumas` (the zero on the 404 page, the feather on Contacto, the feather that visits the footer corner for 7 seconds at random moments). Adding `#siete-plumas` to any address of the site opens it directly. Its files load only then. After changing either file, raise the number in `juego.js?v=5` at the end of `js/main.js` so visitors get the new version. The seven card messages are at the top of `js/juego.js` (`MESSAGES`), next to the archangel names and colors.
+`js/juego.js` and `css/juego.css` are Las Siete Plumas, a listen-and-repeat game with one feather per archangel. It opens from the footer logo, by typing `angel` on any page, or from any link to `#siete-plumas` (the zero on the 404 page, the feather on Contacto, the feather that visits the footer corner for 7 seconds at random moments). Adding `#siete-plumas` to any address of the site opens it directly. Its files load only then. After changing either file, raise the number in `juego.js?v=6` at the end of `js/main.js` so visitors get the new version. The seven card messages are at the top of `js/juego.js` (`MESSAGES`), next to the archangel names and colors.
+
+## Password
+
+`js/acceso.js` covers every page with a password screen (`class="cerrado"` on `<html>`, the script in the `<head>` and the `<noscript>` line). It keeps visitors out but is not strong security: images, videos and this repository stay readable. The password itself is not stored here, only a salted hash. Letters are lowercase. To change it, run this with the new password and replace `SALT` and `HASH` with the two values it prints. Everyone will have to enter again.
+
+```bash
+python3 -c "import hashlib,secrets,getpass;s=secrets.token_hex(16);print(s,hashlib.pbkdf2_hmac('sha256',getpass.getpass().strip().lower().encode(),bytes.fromhex(s),600000).hex())"
+```
+
+To open the site to everyone, remove those three pieces from every page.

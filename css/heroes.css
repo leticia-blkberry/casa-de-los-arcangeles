@@ -1,5 +1,3 @@
-/* The home hero (3, without the light rings) and the previews hero-1, hero-2 and hero-3 */
-/* Icon only: the label stays for screen readers, and the area to tap is 44px */
 .pausa{position:absolute;z-index:4;right:max(5vw,20px,calc((100vw - 1240px)/2 + 62px));bottom:20px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer}
 .pausa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pausa svg{width:24px;height:24px;fill:currentColor;transition:scale .2s}
@@ -8,8 +6,6 @@
 .quieto :is(.halo path,.aura i,.izq,.ondas i,.florece li,.angel img){animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.pausa{display:none}}
 
-/* 1. Respira: the wings and the aura open and close at the pace of a calm breath */
-/* Low enough that the white icon is always on the purple wave */
 .respira .pausa{right:clamp(4px,2.4vw,44px);bottom:calc(clamp(56px,8vw,120px) + 4px);color:var(--plum)}
 .respira{position:relative;isolation:isolate;overflow:clip;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;min-height:max(620px,min(860px,calc(100vh - 44px)));background:linear-gradient(115deg,#f6eff9 0,#e9daf4 48%,#cfb3e6 100%);color:var(--ink)}
 .js .respira{padding-top:var(--head)}
@@ -34,7 +30,6 @@
 @keyframes gira{to{rotate:360deg}}
 @keyframes aletea{0%,100%{transform:rotate(-7deg)}42%{transform:rotate(3deg)}}
 
-/* 3. The same hero without wings: rings of light ripple outward instead */
 .halo{position:absolute;z-index:-1;left:71%;top:56%;width:max(104vw,1080px);aspect-ratio:1;transform:translate(-50%,-50%);overflow:visible}
 .halo path{fill:none;stroke:#fff;stroke-width:2.6;opacity:calc(.95 - var(--n)*.085);animation:onda 11s ease-in-out calc(var(--n)*.28s) infinite}
 .sola .aura{left:71%;top:56%}
@@ -43,7 +38,6 @@
 .sola .angel img{height:min(94%,700px,62vw)}
 @keyframes onda{0%,100%{scale:.95}42%{scale:1.05}}
 
-/* 2. Florece: six petals, one for each specialty, open like a halo around the title */
 .florece{position:relative;isolation:isolate;overflow:clip;color:#fff;background:radial-gradient(60% 75% at 50% 88%,#79559c 0,#6c468f 36%,#5a3778 66%,#432459 100%)}
 .js .florece{padding-top:var(--head)}
 .flor{--r:min(1180px,94vw,calc((100vh - 190px)*1.62));position:relative;width:var(--r);height:calc(var(--r)*.6);margin:auto;min-height:0}
@@ -102,20 +96,16 @@
 @media(max-width:350px){.florece ul{grid-template-columns:1fr 1fr}.florece li:nth-child(n){--a:0deg;translate:none}}
 @media(forced-colors:active){.pausa,.florece b{border:1px solid ButtonText}}
 
-/* Inner pages: the home hero's layout over a full-width video. The purple overlay
-   keeps white text above 4.5:1 even where a frame is pure white. */
 .cine{--ola:clamp(56px,8vw,120px);margin-bottom:calc(var(--ola)*-.4);position:relative;z-index:1;isolation:isolate;display:grid;align-items:center;min-height:max(520px,min(740px,calc(100vh - 44px)));color:#fff}
 .js .cine{padding-top:var(--head)}
 .cine-v{position:absolute;inset:0;z-index:-1;background:var(--ink);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V52C1382 40 1310 48 1218 74S800 112 610 66S190 8 0 74Z'/%3E%3C/svg%3E");-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--ola) + 1px) no-repeat,var(--m) bottom/100% var(--ola) no-repeat;mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--ola) + 1px) no-repeat,var(--m) bottom/100% var(--ola) no-repeat}
 .cine video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
-/* The first layer shades the corner behind the pause icon, so it shows on bright frames */
 .cine-v::after{content:"";position:absolute;inset:0;background:radial-gradient(circle 190px at calc(100% - clamp(4px,2.4vw,44px) - 22px) calc(100% - var(--ola) - 30px),rgba(50,24,70,.72) 0 18%,rgba(50,24,70,0)),linear-gradient(90deg,rgba(50,24,70,.8) 0,rgba(50,24,70,.74) 48%,rgba(74,40,104,.34) 84%,rgba(74,40,104,.28))}
 .cine-t{padding:32px max(5vw,20px,calc((100vw - 1240px)/2 + 62px)) calc(var(--ola) + 64px)}
 .cine h1{font-size:clamp(2rem,4.2vw,3.4rem)}
 .cine-t p{max-width:min(44ch,50vw);margin:0;font-size:1.2rem;color:#fff}
 .cine .acts{margin-top:28px}
 .cine .pausa{right:clamp(4px,2.4vw,44px);bottom:calc(var(--ola) + 8px)}
-/* Over a dark video the see-through header would darken; this keeps its usual color */
 :where(body:has(.cine)) .top{background:#6c4d87}
 @media(prefers-reduced-motion:reduce){.cine .pausa{display:grid}}
 @media(max-width:760px){
@@ -127,10 +117,8 @@
   .cine .pausa{right:4px;bottom:calc(var(--ola) + 4px)}
 }
 
-/* Even lines: no lone last word, and the same breaks before and after the fonts load */
 .cine-t p{text-wrap:balance}
 
-/* 404 page: the zero is made of the rings of light from the home hero */
 .perdida .cine-t{display:grid;gap:12px clamp(24px,4vw,64px);align-items:center}
 .num404{display:flex;align-items:center;justify-content:center;font:700 clamp(7rem,15vw,14rem)/1 Cinzel,"Cinzel A","Cinzel R",serif;color:#fff;text-shadow:0 6px 24px rgba(50,24,70,.35)}
 .num404 b{font-weight:inherit}
@@ -147,13 +135,9 @@
 @media(min-width:941px){.perdida .cine-t{grid-template-columns:minmax(0,1fr) auto}}
 @media(max-width:940px){.num404{order:-1;justify-content:start;font-size:clamp(5.5rem,27vw,9rem);margin-left:-.04em}}
 @media(prefers-reduced-motion:reduce){.num404 path{animation:none}}
-/* The pendulum hangs on the right: keep it in view when the sides are cropped */
 @media(min-width:761px){.cine video[poster*=radiestesia]{object-position:86% 50%}}
-/* Phones: leave room under the button for the group in the video */
 @media(max-width:760px){.cine:has(video[poster*=contacto]) .cine-t{padding-bottom:calc(var(--ola) + 140px)}}
-/* Contacto has no footer: its last section reaches the bottom of any screen */
 body:not(:has(>footer)){display:flex;flex-direction:column;min-height:100vh}
 body:not(:has(>footer)) main{flex:1;display:flex;flex-direction:column}
 body:not(:has(>footer)) main>:last-child{flex:1}
-/* Buttons over a video: purple glass on hover, so the white text always reads */
 .cine .acts .btn{--glass:rgba(90,55,120,.62);--on:#fff}
