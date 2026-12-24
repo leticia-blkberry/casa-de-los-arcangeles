@@ -39,3 +39,7 @@ python3 -m http.server 8000
 Links between pages leave out `.html` (`cursos`, and `./` for home); GitHub Pages finds the file. To preview locally, use a server that does the same, such as `npx serve`: opening the files directly breaks the links.
 
 The `?v=` after each CSS and JS file name makes browsers fetch the new version. Change it in every page whenever that file changes.
+
+## Hidden game
+
+`js/juego.js` and `css/juego.css` are Las Siete Plumas, a listen-and-repeat game with one feather per archangel. It opens from the footer logo or by typing `angel` on any page, and its files load only then. After changing either file, raise the number in `juego.js?v=1` at the end of `js/main.js` so visitors get the new version.

@@ -148,3 +148,22 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
     });
   }
 }
+
+// A small secret: the footer logo, or typing "angel", opens a game. Its files load only then.
+const openGame = () => import('./juego.js?v=1').then((game) => game.open()).catch(() => {});
+const seal = document.querySelector('.foot > img');
+if (seal && 'showModal' in HTMLDialogElement.prototype) {
+  const secret = document.createElement('button');
+  secret.type = 'button';
+  secret.className = 'secreto';
+  secret.setAttribute('aria-label', 'La Casa de los Arcángeles. Abrir el juego Las Siete Plumas');
+  seal.replaceWith(secret);
+  secret.append(seal);
+  secret.addEventListener('click', openGame);
+}
+let typed = '';
+document.addEventListener('keydown', (event) => {
+  if (event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey || event.target.closest('input, textarea, select, dialog')) return;
+  typed = (typed + event.key.toLowerCase()).slice(-5);
+  if (typed === 'angel') openGame();
+});

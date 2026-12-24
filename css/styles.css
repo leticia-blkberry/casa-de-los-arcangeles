@@ -493,3 +493,7 @@ header{position:relative;z-index:8}
 .grupo+.menu-t{margin-top:0}
 .ther+.ask{margin:1.6em 0;max-width:60ch}
 @media(min-width:761px){.ther .side{position:sticky;top:150px;align-self:start}}
+/* The footer logo hides a game */
+.secreto{align-self:start;justify-self:start;padding:0;border:0;background:none;cursor:pointer;border-radius:8px}
+.secreto img{transform-origin:40% 90%;transition:rotate .5s cubic-bezier(.3,1.6,.5,1)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.secreto:hover img{rotate:-5deg}}
