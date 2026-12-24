@@ -27,3 +27,5 @@ The header and footer are repeated in every page, so change them in all eleven.
 ```bash
 python3 -m http.server 8000
 ```
+
+`inicio-2.html` is version 2 of the home page: the same content with a sky video behind the hero (https://www.pexels.com/video/view-of-blue-sky-6601415/, Pexels license). Copy any home page text change to both files.
