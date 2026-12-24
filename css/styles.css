@@ -192,7 +192,8 @@ details>div{padding-bottom:12px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
 .lila .two{margin-block:40px}
 .lila .two form{margin-top:12px}
-.night .wrap.two{margin-block:0}
+:is(.night,.lila) .wrap.two{margin-block:0}
+.night p a{color:#fff}
 .lila .small{margin:20px 0 0}
 .ther{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,5vw,72px)}
 .side{display:grid;gap:20px;align-content:start}
